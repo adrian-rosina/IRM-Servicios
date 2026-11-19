@@ -47,6 +47,8 @@ h1{font-size:var(--irm-h1);font-weight:700;line-height:.98;letter-spacing:-.035e
 h2{font-size:var(--irm-h2);font-weight:600;line-height:1.05;letter-spacing:-.028em}
 h3{font-size:var(--irm-h3);font-weight:600;line-height:1.2;letter-spacing:-.015em}
 p{margin:0 0 1rem;max-width:62ch}
+/* Encabezado de nivel 3 con el tamaño de un h4 (para no saltar niveles) */
+.irm-h4{font-size:1rem;font-weight:700;line-height:1.6;letter-spacing:-.025em}
 
 /* Eyebrow restyled: sin mono/caps/tracking/dash. Pequeño, discreto, casi un número de capítulo. */
 .irm-eyebrow{display:block;font-family:var(--font-sans);font-size:.9375rem;font-weight:500;color:var(--irm-gris);margin-bottom:.9rem;letter-spacing:0;text-transform:none}
@@ -422,7 +424,7 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-footer-grid{display:grid;gap:2rem;margin-bottom:2.5rem}
 @media(min-width:768px){.irm-footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.irm-footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}}
-.irm-footer h4{color:var(--irm-blanco);font-family:var(--font-mono);font-size:.8125rem;text-transform:uppercase;letter-spacing:.14em;margin:0 0 1rem}
+.irm-footer .irm-footer-title{color:var(--irm-blanco);font-family:var(--font-mono);font-size:.8125rem;font-weight:700;line-height:1.6;text-transform:uppercase;letter-spacing:.14em;margin:0 0 1rem}
 .irm-footer ul{display:grid;gap:.5rem}
 .irm-footer a{color:#D4D7D4;text-decoration:none;transition:color var(--irm-ease)}
 .irm-footer a:hover{color:var(--irm-lima)}
@@ -686,7 +688,7 @@ main:focus{outline:none}
 .irm-blog-card:hover .irm-blog-card__img img{transform:scale(1.05)}
 .irm-blog-card__badge{position:absolute;top:1rem;left:1rem;z-index:2;background:var(--irm-lima);color:var(--irm-negro);padding:.45rem .9rem;border-radius:999px;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .irm-blog-card__body{padding:1.75rem 1.5rem 2rem;display:flex;flex-direction:column;flex:1}
-.irm-blog-card__body h3{font-size:1.25rem;line-height:1.25;margin:0;color:var(--irm-negro);font-weight:700;letter-spacing:-.01em}
+.irm-blog-card__body :is(h2,h3){font-size:1.25rem;line-height:1.25;margin:0;color:var(--irm-negro);font-weight:700;letter-spacing:-.01em}
 .irm-blog-card__cta,.irm-blog-card__body p{display:none}
 .irm-blog-card[hidden]{display:none !important}
 

@@ -72,7 +72,7 @@
   document.documentElement.classList.add('irm-motion');
 
   main.querySelectorAll('h1, h2').forEach((t) => {
-    if (!t.closest('.irm-article') && !t.closest('form')) partirEnPalabras(t);
+    if (!t.closest('.irm-article') && !t.closest('form') && !t.closest('.irm-blog-card')) partirEnPalabras(t);
   });
 
   const secciones = [...main.querySelectorAll('section')];

@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
         <p class="irm-nota" style="margin-top:1rem;color:var(--irm-lima)">{NEGOCIO.claim}</p>
       </div>
       <div>
-        <h4>Servicio</h4>
+        <h2 class="irm-footer-title">Servicio</h2>
         <ul>
           <li><a href="/como-funciona/">Cómo funciona</a></li>
           <li><a href="/como-funciona/jardines-con-pendiente/">Jardines con pendiente</a></li>
@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h4>Profesionales</h4>
+        <h2 class="irm-footer-title">Profesionales</h2>
         <ul>
           <li><a href="/profesionales/">Hub profesionales</a></li>
           <li><a href="/profesionales/fincas-de-bodas-y-eventos/">Fincas de bodas y eventos</a></li>
@@ -32,14 +32,14 @@ const year = new Date().getFullYear();
         </ul>
       </div>
       <div>
-        <h4>Zonas</h4>
+        <h2 class="irm-footer-title">Zonas</h2>
         <ul>
           <li><a href="/zonas/">Todas las zonas</a></li>
           {ZONAS.map(z => <li><a href={`/robot-cortacesped-${z.slug}/`}>{z.nombre}</a></li>)}
         </ul>
       </div>
       <div>
-        <h4>Contacto</h4>
+        <h2 class="irm-footer-title">Contacto</h2>
         <ul>
           <li><a href="/contacto/">Página de contacto</a></li>
           <li><a href={`tel:+34${NEGOCIO.telefono}`}>{NEGOCIO.telefonoFormato}</a></li>
