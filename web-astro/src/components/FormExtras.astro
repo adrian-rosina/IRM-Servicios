@@ -1,12 +1,17 @@
 ---
-// src/components/FormExtras.astro — campo trampa (honeypot) de los formularios.
+// src/components/FormExtras.astro — lo que comparten los cinco formularios de la web.
+// Se coloca dentro de cada <form data-irm-form>, justo antes del botón de envío.
 //
-// Es un campo de texto que una persona no ve ni alcanza con el teclado, pero que los robots
-// que rellenan formularios a ciegas sí completan. Si llega con contenido, el envío se descarta
-// (lo comprueban FormHandler.astro en el navegador y el Apps Script en el servidor).
-// No usa display:none porque algunos robots saltan los campos ocultos así.
+// 1. Campo trampa (honeypot): un campo de texto que una persona no ve ni alcanza con el teclado,
+//    pero que los robots que rellenan formularios a ciegas sí completan. Si llega con contenido,
+//    el envío se descarta (lo comprueban FormHandler.astro en el navegador y el Apps Script en
+//    el servidor). No usa display:none porque algunos robots saltan los campos ocultos así.
+// 2. FormHandler: el script de validación y envío. Al incluirlo aquí y no en el layout,
+//    solo lo descargan las páginas que tienen formulario.
+import FormHandler from './FormHandler.astro';
 ---
 <div class="irm-hp" aria-hidden="true">
   <label for="irm-hp-campo">No rellenes este campo</label>
   <input id="irm-hp-campo" type="text" name="contacto_url" tabindex="-1" autocomplete="off">
 </div>
+<FormHandler />
