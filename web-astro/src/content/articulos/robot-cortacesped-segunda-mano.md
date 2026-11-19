@@ -54,7 +54,7 @@ En ninguno de los dos casos la garantía cubre el desgaste normal, como una bate
 
 ## Robot de segunda mano o renting: qué sale más a cuenta
 
-| | Robot de segunda mano | Renting con IRM |
+| Concepto | Robot de segunda mano | Renting con IRM |
 | --- | --- | --- |
 | Pago | Todo de golpe, al comprarlo | 660 € al año + IVA hasta 600 m² y 760 € al año + IVA hasta 1.000 m² |
 | Instalación | Aparte, o te la haces tú | Incluida, sin cable perimetral ni obras |

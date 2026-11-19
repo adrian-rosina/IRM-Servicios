@@ -144,7 +144,7 @@ const schema = [
           )}
           <p class="irm-zona__nota">{d.municipiosNota}</p>
         </div>
-        <aside class="irm-zona__clima">
+        <div class="irm-zona__clima">
           <span class="irm-zona__clima-label">Temporada de corte en {P}</span>
           <strong class="irm-zona__temporada">{d.clima.temporada}</strong>
           <p>{d.clima.texto}</p>
@@ -153,7 +153,7 @@ const schema = [
               <li><Icon name={c.icono as any} class="irm-ico--sm" /><div><h3>{c.titulo}</h3><p>{c.texto}</p></div></li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
       {d.galeria.length > 0 && (
         <div class="irm-zona__galeria" data-stagger>

@@ -1,6 +1,7 @@
 ---
 import { NEGOCIO } from '../data/negocio';
 ---
+<aside aria-label="Contacto rápido por WhatsApp">
 <a
   href={`https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent('Hola, me interesa el renting de robot cortacésped.')}`}
   class="irm-fab-wa"
@@ -14,3 +15,4 @@ import { NEGOCIO } from '../data/negocio';
   <span class="irm-fab-wa__pulse" aria-hidden="true"></span>
   <span class="irm-fab-wa__tooltip">¿Hablamos por WhatsApp?</span>
 </a>
+</aside>

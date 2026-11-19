@@ -85,7 +85,7 @@ const schema = [
         <span class="irm-eyebrow">Según tu jardín</span>
         <h2>Cuánto cuesta un robot cortacésped según tu jardín</h2>
         <p style="max-width:62ch;color:var(--irm-gris)">Cuánto cuesta un robot cortacésped depende de una sola cosa: los metros de césped que tienes. Si has buscado «robot cortacésped precio» o «cortacésped automático precio» y solo te han salido tiendas, esta es la otra opción: no lo compras, lo tienes en renting con todo incluido durante un año.</p>
-        <table class="irm-tabla">
+        <table class="irm-tabla" tabindex="0">
           <thead><tr><th>Metros</th><th>Cuota anual</th><th>Al día</th></tr></thead>
           <tbody>
             {TRAMOS.map((t) => (<tr><td><strong>Hasta {t.metros} m²</strong></td><td>{t.precioAnual} €/año + IVA*</td><td>{precioDia(t.precioAnual)} € + IVA</td></tr>))}

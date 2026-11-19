@@ -93,6 +93,11 @@ const fechaES = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', mon
     <div class="irm-container irm-post-body">
       <div class="irm-article">
         <Content />
+        <script is:inline>
+          // En móvil las tablas anchas tienen scroll horizontal: con tabindex también se pueden
+          // desplazar con el teclado (WCAG 2.1.1). El Markdown no permite poner el atributo a mano.
+          document.querySelectorAll('.irm-article table').forEach((tabla) => { tabla.tabIndex = 0; });
+        </script>
         {post.data.cta && (
           <aside class="irm-post-cta" aria-label={post.data.cta.titulo}>
             <p class="irm-post-cta__titulo">{post.data.cta.titulo}</p>
