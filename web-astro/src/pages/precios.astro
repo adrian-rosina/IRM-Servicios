@@ -60,7 +60,7 @@ const schema = [
             {t.destacado && <span class="irm-etiqueta">La más contratada</span>}
             <span class="irm-etiqueta" style={t.destacado ? 'background:transparent;color:#D4D7D4;padding:0' : ''}>{t.etiqueta}</span>
             <div>
-              <span class="irm-cifra-tramo">{t.precioAnual} €<span style="font-size:1.125rem;font-weight:500;color:var(--irm-gris)">/año + IVA</span></span>
+              <span class="irm-cifra-tramo">{t.precioAnual} €<span class="irm-cifra-unidad">/año + IVA</span></span>
               <p class="irm-nota" style="margin-top:.25rem">{precioDia(t.precioAnual)} € al día + IVA · pago anual*</p>
             </div>
             <ul class="irm-checks">

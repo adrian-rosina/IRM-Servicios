@@ -106,7 +106,7 @@ const schema = {
           <article class={`irm-card irm-price-card ${t.destacado ? 'irm-price-card--dark' : ''}`}>
             {t.destacado && <span class="irm-etiqueta">La más contratada</span>}
             <span class="irm-etiqueta" style={t.destacado ? 'background:transparent;color:#D4D7D4;padding:0' : ''}>{t.etiqueta}</span>
-            <div><span class="irm-cifra-tramo">{t.precioAnual} €<span style="font-size:1.125rem;color:var(--irm-gris)">/año + IVA</span></span><p class="irm-nota" style="margin-top:.25rem">{precioDia(t.precioAnual)} € al día · pago anual*</p></div>
+            <div><span class="irm-cifra-tramo">{t.precioAnual} €<span class="irm-cifra-unidad" style="font-weight:inherit">/año + IVA</span></span><p class="irm-nota" style="margin-top:.25rem">{precioDia(t.precioAnual)} € al día · pago anual*</p></div>
             <a href="#" class={`irm-btn ${t.destacado ? 'irm-btn-primary irm-on-dark' : 'irm-btn-secondary'}`}>Reservar este tramo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
           </article>
         ))}
