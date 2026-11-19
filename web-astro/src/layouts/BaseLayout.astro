@@ -34,9 +34,10 @@ const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
     <Analytics />
   </head>
   <body>
+    <a class="irm-skip" href="#main">Saltar al contenido</a>
     <TopBar />
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <script is:inline>
       // Header del color del primer bloque + ola automática entre bloques de distinto fondo
       (() => {

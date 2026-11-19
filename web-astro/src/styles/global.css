@@ -425,6 +425,10 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:#9BA09C;font-family:var(--font-mono);font-size:.75rem}
 
 /* Focus accesible */
+/* Enlace «Saltar al contenido»: primer elemento de la página, visible solo al recibir el foco del teclado */
+.irm-skip{position:absolute;left:1rem;top:-5rem;z-index:1000;padding:.75rem 1.25rem;border-radius:var(--irm-radio-pildora);background:var(--irm-lima);color:var(--irm-negro);font-weight:600;text-decoration:none;transition:top var(--irm-ease)}
+.irm-skip:focus{top:1rem}
+main:focus{outline:none}
 :focus-visible{outline:3px solid var(--irm-bosque);outline-offset:3px;border-radius:4px}
 .irm-bg-negro :focus-visible{outline-color:var(--irm-lima)}
 
