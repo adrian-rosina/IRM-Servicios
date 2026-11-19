@@ -400,6 +400,16 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-field-check label{font-family:var(--font-sans);font-size:.8125rem;letter-spacing:0;text-transform:none;color:var(--irm-gris)}
 .irm-field-check input{width:auto;height:auto;margin-top:.2rem}
 .irm-form-card .irm-btn{width:100%;justify-content:center}
+/* Título del formulario: dentro de una sección oscura debe seguir siendo oscuro (la tarjeta es blanca) */
+.irm-form-card :is(h2,h3){color:var(--irm-negro)}
+.irm-form-title{font-size:var(--irm-h3);font-weight:600;line-height:1.2;letter-spacing:-.015em;margin:0 0 .5em}
+/* Errores de validación junto a cada campo */
+.irm-field [aria-invalid="true"]{border-color:var(--irm-error);box-shadow:0 0 0 3px rgba(179,38,30,.14)}
+.irm-field-error{margin:0;max-width:none;font:400 .8125rem/1.4 var(--font-sans);color:var(--irm-error)}
+.irm-field-check{flex-wrap:wrap}
+.irm-field-check .irm-field-error{flex-basis:100%}
+/* Campo trampa antispam: fuera de la pantalla, pero no display:none */
+.irm-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 
 /* Footer */
 .irm-footer{background:var(--irm-negro);color:#D4D7D4;padding-block:3rem 2rem}
@@ -461,6 +471,7 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-form-status.is-ok{background:var(--irm-lima-suave);color:var(--irm-bosque);border:1px solid rgba(21,95,6,.25)}
 .irm-form-status.is-err{background:rgba(179,38,30,.08);color:var(--irm-error);border:1px solid rgba(179,38,30,.3)}
 .irm-form-status strong{display:block;margin-bottom:.2rem}
+.irm-form-status:focus{outline:none}
 .irm-form-status a{color:inherit;font-weight:600;text-decoration:underline}
 @keyframes form-status-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 

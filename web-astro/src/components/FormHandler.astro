@@ -1,92 +1,197 @@
 ---
-// src/components/FormHandler.astro — handler global para formularios IRM.
-// Marca cada <form> con `data-irm-form` y `data-fuente="xxx"` y este script
-// lo intercepta: captura UTMs/gclid/fbclid, hace POST JSON al webhook de
-// Apps Script (ver src/data/forms.ts) y muestra estado de éxito/error.
+// src/components/FormHandler.astro — envío de los formularios de la web.
+//
+// Cualquier <form data-irm-form data-fuente="..."> pasa por aquí:
+//   1. Valida los campos en el navegador (reglas de src/lib/lead.js) y marca los errores
+//      junto a cada campo, de forma que también los anuncien los lectores de pantalla.
+//   2. Descarta los envíos de robots (campo trampa de FormExtras.astro).
+//   3. Envía los datos en JSON al Apps Script (src/data/forms.ts) y lee su respuesta.
+//   4. Confirma al usuario, o le explica el error y le ofrece WhatsApp y teléfono.
+//
+// La URL del Apps Script y los datos de contacto se calculan al compilar y llegan al
+// navegador en atributos data-, para no meter todo negocio.ts en el JavaScript del cliente.
 import { FORMS } from '../data/forms';
 import { NEGOCIO } from '../data/negocio';
 ---
-<script is:inline define:vars={{ WEBHOOK: FORMS.webhook, WA: NEGOCIO.whatsapp, TEL: NEGOCIO.telefono, TEL_FMT: NEGOCIO.telefonoFormato }}>
-(() => {
-  const forms = document.querySelectorAll('form[data-irm-form]');
-  if (!forms.length) return;
-  // Sin URL real del Apps Script no hay envío: nunca fingimos éxito, ofrecemos WhatsApp con los datos ya escritos
-  const configured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(WEBHOOK || '') && !/REEMPLAZAR/i.test(WEBHOOK);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const waLink = (data) => {
-    const campos = [['Nombre', data.nombre], ['Teléfono', data.telefono], ['Finca', data.finca], ['Municipio', data.municipio], ['Metros', data.m2], ['Mensaje', data.mensaje]]
-      .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
-    const txt = `Hola, quiero información del renting de robot cortacésped.\n${campos}`;
-    return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-  };
-  const fallback = (statusEl, data) => {
-    statusEl.className = 'irm-form-status is-err';
-    statusEl.innerHTML = `<strong>No hemos podido enviar el formulario.</strong> Mándanos los datos por WhatsApp (ya van escritos) o llámanos al <a href="tel:+34${esc(TEL)}">${esc(TEL_FMT)}</a>.`
-      + ` <a class="irm-btn irm-btn-primary irm-btn--sm" href="${waLink(data)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`;
-  };
+<div
+  id="irm-form-config"
+  hidden
+  data-webhook={FORMS.webhook}
+  data-wa={NEGOCIO.whatsapp}
+  data-tel={NEGOCIO.telefono}
+  data-tel-fmt={NEGOCIO.telefonoFormato}
+></div>
 
-  const params = new URLSearchParams(window.location.search);
-  const read = (k) => params.get(k) || '';
-  const landing = window.location.pathname + window.location.search;
+<script>
+  import { validarLead, MENSAJES } from '../lib/lead.js';
 
-  forms.forEach((form) => {
-    const fuente = form.getAttribute('data-fuente') || 'web';
-    const statusEl = document.createElement('div');
-    statusEl.className = 'irm-form-status';
-    statusEl.setAttribute('role', 'status');
-    statusEl.setAttribute('aria-live', 'polite');
-    form.appendChild(statusEl);
+  const TIEMPO_MAX_MS = 12000; // si el servidor no responde en 12 s, se trata como error
+  const CAMPO_TRAMPA = 'contacto_url';
+  const cargado = Date.now();
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      statusEl.textContent = '';
-      statusEl.className = 'irm-form-status';
+  const config = document.getElementById('irm-form-config')?.dataset;
+  const formularios = document.querySelectorAll<HTMLFormElement>('form[data-irm-form]');
 
-      const btn = form.querySelector('button[type="submit"]');
-      const originalBtnText = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
+  if (config && formularios.length) {
+    const WEBHOOK = config.webhook ?? '';
+    // Sin URL real del Apps Script no hay envío: nunca se finge un éxito.
+    const configurado = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(WEBHOOK);
+    const parametros = new URLSearchParams(window.location.search);
+    const origen = (clave: string) => parametros.get(clave) ?? '';
 
-      const data = {
-        fuente,
-        landing_url: landing,
-        user_agent: navigator.userAgent,
-        utm_source: read('utm_source'),
-        utm_medium: read('utm_medium'),
-        utm_campaign: read('utm_campaign'),
-        gclid: read('gclid'),
-        fbclid: read('fbclid'),
+    // Escapa texto antes de meterlo en HTML (los datos del usuario nunca se insertan tal cual).
+    const escapar = (s: string) =>
+      s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+
+    const enlaceWhatsapp = (datos: Record<string, string>) => {
+      const lineas = [['Nombre', datos.nombre], ['Teléfono', datos.telefono], ['Finca', datos.finca],
+        ['Municipio', datos.municipio], ['Metros', datos.m2], ['Mensaje', datos.mensaje]]
+        .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const texto = `Hola, quiero información del renting de robot cortacésped.\n${lineas}`;
+      return `https://wa.me/${config.wa}?text=${encodeURIComponent(texto)}`;
+    };
+
+    formularios.forEach((form) => {
+      const fuente = form.dataset.fuente ?? 'web';
+      const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const contenidoBoton = boton?.innerHTML ?? ''; // texto y flecha del botón, para restaurarlos
+      let enviando = false;
+
+      // Validamos nosotros para poder dar mensajes claros; sin JavaScript sigue actuando `required`.
+      form.noValidate = true;
+
+      // Zona de avisos del formulario: role="status" hace que el lector de pantalla la lea sola.
+      const estado = document.createElement('div');
+      estado.className = 'irm-form-status';
+      estado.setAttribute('role', 'status');
+      estado.setAttribute('aria-live', 'polite');
+      estado.tabIndex = -1;
+      form.appendChild(estado);
+
+      const campo = (nombre: string) =>
+        form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${nombre}"]`);
+
+      const mostrarEstado = (tipo: 'ok' | 'err' | '', html = '') => {
+        estado.className = `irm-form-status${tipo ? ` is-${tipo}` : ''}`;
+        estado.innerHTML = html;
       };
-      new FormData(form).forEach((v, k) => {
-        if (k === 'rgpd') return;
-        if (data[k] !== undefined && data[k] !== '') return;
-        data[k] = typeof v === 'string' ? v.trim() : v;
-      });
 
-      if (!configured) {
-        fallback(statusEl, data);
-        if (btn) { btn.disabled = false; btn.textContent = originalBtnText; }
-        return;
-      }
+      const quitarError = (el: Element) => {
+        el.removeAttribute('aria-invalid');
+        const id = `${el.id}-error`;
+        document.getElementById(id)?.remove();
+        const descrito = (el.getAttribute('aria-describedby') ?? '').split(' ').filter((x) => x && x !== id);
+        if (descrito.length) el.setAttribute('aria-describedby', descrito.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
 
-      try {
-        await fetch(WEBHOOK, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(data),
-        });
-        // Con mode:'no-cors' no podemos leer la respuesta, asumimos éxito si no hay throw.
-        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', fuente });
-        statusEl.className = 'irm-form-status is-ok';
-        statusEl.innerHTML = '<strong>¡Recibido!</strong> Te llamamos antes de 24h laborables.';
+      const ponerError = (nombre: string, mensaje: string) => {
+        const el = campo(nombre);
+        if (!el) return;
+        quitarError(el);
+        const p = document.createElement('p');
+        p.className = 'irm-field-error';
+        p.id = `${el.id}-error`;
+        p.textContent = mensaje;
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', `${el.getAttribute('aria-describedby') ?? ''} ${p.id}`.trim());
+        el.closest('.irm-field')?.appendChild(p);
+      };
+
+      const pintarErrores = (errores: Record<string, string>) => {
+        const nombres = Object.keys(errores).filter((n) => campo(n));
+        nombres.forEach((n) => ponerError(n, errores[n]));
+        const n = nombres.length;
+        mostrarEstado('err', `<strong>Revisa ${n === 1 ? 'el campo marcado' : `los ${n} campos marcados`}.</strong>`);
+        if (nombres[0]) campo(nombres[0])?.focus();
+      };
+
+      const errorDeEnvio = (datos: Record<string, string>) => {
+        mostrarEstado('err',
+          `<strong>No hemos podido enviar el formulario.</strong> Mándanos los datos por WhatsApp (ya van escritos) o llámanos al <a href="tel:+34${escapar(config.tel ?? '')}">${escapar(config.telFmt ?? '')}</a>.`
+          + ` <a class="irm-btn irm-btn-primary irm-btn--sm" href="${escapar(enlaceWhatsapp(datos))}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`);
+        estado.focus();
+      };
+
+      const exito = () => {
+        // Evento para Google Tag Manager (solo se procesa si el usuario aceptó las cookies).
+        ((window as any).dataLayer = (window as any).dataLayer || []).push({ event: 'generate_lead', fuente });
+        mostrarEstado('ok', '<strong>¡Recibido!</strong> Te llamamos antes de 24 h laborables.');
         form.reset();
-        if (btn) { btn.textContent = '¡Enviado!'; }
-        setTimeout(() => { if (btn) { btn.disabled = false; btn.textContent = originalBtnText; } }, 4000);
-      } catch (err) {
-        fallback(statusEl, data);
-        if (btn) { btn.disabled = false; btn.textContent = originalBtnText; }
-      }
+        estado.focus();
+      };
+
+      // El error de un campo desaparece en cuanto el usuario lo corrige.
+      form.addEventListener('input', (e) => quitarError(e.target as Element));
+      form.addEventListener('change', (e) => quitarError(e.target as Element));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (enviando) return; // evita el doble envío por doble clic
+
+        // 1. Recoger los datos
+        const datos: Record<string, string> = {};
+        new FormData(form).forEach((v, k) => { if (typeof v === 'string') datos[k] = v.trim(); });
+
+        // 2. Validar
+        form.querySelectorAll('[aria-invalid]').forEach(quitarError);
+        const obligatorios = [...form.querySelectorAll<HTMLInputElement>('[required]')]
+          .map((el) => el.name).filter((n) => n && n !== 'rgpd');
+        const { errores } = validarLead(datos, obligatorios);
+        const rgpd = campo('rgpd') as HTMLInputElement | null;
+        if (rgpd?.required && !rgpd.checked) errores.rgpd = MENSAJES.rgpd;
+        if (Object.keys(errores).length) { pintarErrores(errores); return; }
+
+        // 3. Robots: si el campo trampa viene relleno, respondemos como si todo hubiera ido bien
+        //    (para no dar pistas) pero no se envía nada.
+        if (datos[CAMPO_TRAMPA]) { mostrarEstado('ok', '<strong>¡Recibido!</strong>'); form.reset(); return; }
+
+        if (!configurado) { errorDeEnvio(datos); return; }
+
+        // 4. Enviar
+        const cuerpo = {
+          ...datos,
+          fuente,
+          consentimiento: rgpd?.checked ? 'si' : '',
+          t_ms: String(Date.now() - cargado), // tiempo desde que se cargó la página
+          landing_url: window.location.pathname + window.location.search,
+          user_agent: navigator.userAgent,
+          utm_source: origen('utm_source') || datos.utm_source || '',
+          utm_medium: origen('utm_medium') || datos.utm_medium || '',
+          utm_campaign: origen('utm_campaign') || datos.utm_campaign || '',
+          gclid: origen('gclid'),
+          fbclid: origen('fbclid'),
+        };
+        delete (cuerpo as Record<string, string>).rgpd;
+        delete (cuerpo as Record<string, string>)[CAMPO_TRAMPA];
+
+        enviando = true;
+        if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+        mostrarEstado('');
+        const corte = new AbortController();
+        const reloj = setTimeout(() => corte.abort(), TIEMPO_MAX_MS);
+
+        try {
+          // text/plain evita la petición previa (preflight) de CORS, que Apps Script no atiende.
+          const respuesta = await fetch(WEBHOOK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(cuerpo),
+            signal: corte.signal,
+          });
+          const resultado = await respuesta.json();
+          if (resultado.ok) exito();
+          else if (resultado.errores && Object.keys(resultado.errores).length) pintarErrores(resultado.errores);
+          else errorDeEnvio(datos);
+        } catch {
+          // Sin conexión, tiempo agotado o respuesta ilegible: nunca se da por enviado.
+          errorDeEnvio(datos);
+        } finally {
+          clearTimeout(reloj);
+          enviando = false;
+          if (boton) { boton.disabled = false; boton.innerHTML = contenidoBoton; }
+        }
+      });
     });
-  });
-})();
+  }
 </script>

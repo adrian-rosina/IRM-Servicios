@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FormExtras from '../components/FormExtras.astro';
 import RobotTrail from '../components/RobotTrail.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { NEGOCIO, TRAMOS, precioDia, conIva } from '../data/negocio';
@@ -41,11 +42,11 @@ const schema = {
         </div>
       </div>
       <form class="irm-form-card" data-irm-form data-fuente="web_demostracion" method="post" action="#">
-        <h3 style="margin-top:0">Reserva tu robot</h3>
+        <h2 class="irm-form-title">Reserva tu robot</h2>
         <div class="irm-form-grid">
-          <div class="irm-field"><label for="n">Nombre</label><input id="n" name="nombre" type="text" autocomplete="name" required></div>
-          <div class="irm-field"><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" autocomplete="tel" required></div>
-          <div class="irm-field"><label for="mp">Municipio</label><input id="mp" name="municipio" type="text" autocomplete="address-level2" required></div>
+          <div class="irm-field"><label for="n">Nombre</label><input id="n" name="nombre" maxlength="80" type="text" autocomplete="name" required></div>
+          <div class="irm-field"><label for="t">Teléfono</label><input id="t" name="telefono" inputmode="tel" maxlength="20" type="tel" autocomplete="tel" required></div>
+          <div class="irm-field"><label for="mp">Municipio</label><input id="mp" name="municipio" maxlength="80" type="text" autocomplete="address-level2" required></div>
           <div class="irm-field"><label for="m2">Metros de césped</label>
             <select id="m2" name="m2" required>
               <option value="">Elige una opción</option>
@@ -55,8 +56,9 @@ const schema = {
           <div class="irm-field"><label for="p">¿Tu jardín tiene pendiente?</label>
             <select id="p" name="pendiente" required><option value="">Elige una opción</option><option>Sí</option><option>No</option><option>No lo sé</option></select>
           </div>
-          <div class="irm-field"><label for="msg">Mensaje (opcional)</label><textarea id="msg" name="mensaje"></textarea></div>
+          <div class="irm-field"><label for="msg">Mensaje (opcional)</label><textarea id="msg" name="mensaje" maxlength="1000"></textarea></div>
           <div class="irm-field irm-field-check"><input id="rgpd" name="rgpd" type="checkbox" required><label for="rgpd">He leído y acepto la <a href="/politica-de-privacidad/">política de privacidad</a>.</label></div>
+          <FormExtras />
           <button type="submit" class="irm-btn irm-btn-primary">Reserva tu robot <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
           <p class="irm-nota" style="text-align:center">Te llamamos nosotros para cerrar día y hora. La cuota no se paga hasta que el robot está instalado.</p>
         </div>

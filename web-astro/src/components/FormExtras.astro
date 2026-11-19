@@ -1,0 +1,12 @@
+---
+// src/components/FormExtras.astro — campo trampa (honeypot) de los formularios.
+//
+// Es un campo de texto que una persona no ve ni alcanza con el teclado, pero que los robots
+// que rellenan formularios a ciegas sí completan. Si llega con contenido, el envío se descarta
+// (lo comprueban FormHandler.astro en el navegador y el Apps Script en el servidor).
+// No usa display:none porque algunos robots saltan los campos ocultos así.
+---
+<div class="irm-hp" aria-hidden="true">
+  <label for="irm-hp-campo">No rellenes este campo</label>
+  <input id="irm-hp-campo" type="text" name="contacto_url" tabindex="-1" autocomplete="off">
+</div>

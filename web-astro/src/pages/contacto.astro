@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FormExtras from '../components/FormExtras.astro';
 import RobotTrail from '../components/RobotTrail.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { NEGOCIO, ZONAS } from '../data/negocio';
@@ -124,10 +125,10 @@ const faqs = [
         <form class="irm-form-card" data-irm-form data-fuente="web_contacto" method="post" action="#">
           <h3 style="margin-top:0">Escríbenos</h3>
           <div class="irm-form-grid">
-            <div class="irm-field"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" required></div>
-            <div class="irm-field"><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" required></div>
-            <div class="irm-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email"></div>
-            <div class="irm-field"><label for="c-municipio">Municipio</label><input id="c-municipio" name="municipio" type="text" required></div>
+            <div class="irm-field"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="80" type="text" required></div>
+            <div class="irm-field"><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" autocomplete="tel" inputmode="tel" maxlength="20" type="tel" required></div>
+            <div class="irm-field"><label for="c-email">Email</label><input id="c-email" name="email" autocomplete="email" maxlength="120" type="email"></div>
+            <div class="irm-field"><label for="c-municipio">Municipio</label><input id="c-municipio" name="municipio" autocomplete="address-level2" maxlength="80" type="text" required></div>
             <div class="irm-field"><label for="c-tipo">Soy</label>
               <select id="c-tipo" name="tipo" required>
                 <option value="">Elige una opción</option>
@@ -147,13 +148,14 @@ const faqs = [
                 <option>Más de 3.000 m²</option>
               </select>
             </div>
-            <div class="irm-field"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Cuéntanos tu caso: tipo de jardín, pendiente, si hay piscina, lo que quieras"></textarea></div>
+            <div class="irm-field"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" maxlength="1000" rows="4" placeholder="Cuéntanos tu caso: tipo de jardín, pendiente, si hay piscina, lo que quieras"></textarea></div>
             <div class="irm-field irm-field-check">
               <input id="c-rgpd" name="rgpd" type="checkbox" required>
               <label for="c-rgpd">He leído y acepto la <a href="/politica-de-privacidad/">política de privacidad</a>.</label>
             </div>
             <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_url">
-            <button type="submit" class="irm-btn irm-btn-primary">Enviar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+            <FormExtras />
+          <button type="submit" class="irm-btn irm-btn-primary">Enviar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
             <p class="irm-nota" style="text-align:center">Te llamamos de vuelta en el día. Sin compromiso.</p>
           </div>
         </form>

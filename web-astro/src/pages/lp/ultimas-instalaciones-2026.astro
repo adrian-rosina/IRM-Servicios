@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormExtras from '../../components/FormExtras.astro';
 import { NEGOCIO } from '../../data/negocio';
 
 const title = 'Instalaciones 2026 · robot cortacésped Madrid | IRM';
@@ -23,11 +24,11 @@ const description = 'Últimas plazas de instalación de robot cortacésped para 
         </div>
       </div>
       <form class="irm-form-card" data-irm-form data-fuente="web_lp_ultimas_2026" method="post" action="#">
-        <h3 style="margin-top:0">Reserva tu plaza de 2026</h3>
+        <h2 class="irm-form-title">Reserva tu plaza de 2026</h2>
         <div class="irm-form-grid">
-          <div class="irm-field"><label for="n">Nombre</label><input id="n" name="nombre" type="text" required></div>
-          <div class="irm-field"><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" required></div>
-          <div class="irm-field"><label for="mp">Municipio</label><input id="mp" name="municipio" type="text" required></div>
+          <div class="irm-field"><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" maxlength="80" type="text" required></div>
+          <div class="irm-field"><label for="t">Teléfono</label><input id="t" name="telefono" autocomplete="tel" inputmode="tel" maxlength="20" type="tel" required></div>
+          <div class="irm-field"><label for="mp">Municipio</label><input id="mp" name="municipio" autocomplete="address-level2" maxlength="80" type="text" required></div>
           <div class="irm-field"><label for="m2">Metros de césped</label>
             <select id="m2" name="m2" required>
               <option value="">Elige una opción</option>
@@ -36,6 +37,7 @@ const description = 'Últimas plazas de instalación de robot cortacésped para 
           </div>
           <div class="irm-field irm-field-check"><input id="rgpd" name="rgpd" type="checkbox" required><label for="rgpd">He leído y acepto la <a href="/politica-de-privacidad/">política de privacidad</a>.</label></div>
           <input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign" value="ultimas-instalaciones-2026">
+          <FormExtras />
           <button type="submit" class="irm-btn irm-btn-primary">Reserva ahora <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
           <p class="irm-nota" style="text-align:center">Te llamamos nosotros antes de 24 horas.</p>
         </div>
