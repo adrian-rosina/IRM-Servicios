@@ -29,6 +29,7 @@ const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#141615" />
+    <slot name="head" />
     <Seo title={title} description={description} noindex={noindex} ogImage={ogImage} />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <Analytics />

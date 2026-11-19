@@ -5,10 +5,14 @@ import RobotTrail from '../components/RobotTrail.astro';
 import Wave from '../components/Wave.astro';
 import ZonasRadar from '../components/ZonasRadar.astro';
 import { TESTIMONIOS } from '../data/testimonios';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { NEGOCIO, TRAMOS, ZONAS, precioDia, conIva, FICHA_GOOGLE } from '../data/negocio';
 import heroImg from '../assets/robot-cortacesped-madrid-amanecer-hero.webp';
 import '../styles/home.css';
+
+// Imagen fija del vídeo de la cabecera: es el elemento más grande de la primera pantalla (LCP).
+// Se genera una versión reducida al compilar y se precarga desde el <head>.
+const poster = await getImage({ src: heroImg, width: 1080, format: 'webp', quality: 68 });
 
 const title = 'Alquiler de robots cortacésped en Madrid | Renting · IRM';
 const description = 'Renting anual de robot cortacésped en Madrid desde 660 €/año + IVA: instalación sin cable, mantenimiento y averías incluidos. Si falla, otro en menos de 7 días.';
@@ -76,6 +80,7 @@ const schema = [
 ];
 ---
 <BaseLayout {title} {description} {schema}>
+  <link slot="head" rel="preload" as="image" href={poster.src} fetchpriority="high" />
 
   <!-- S1 · HERO partido oscuro: texto a la izquierda · vídeo a la derecha -->
   <section class="irm-hx irm-hx--light">
@@ -100,7 +105,7 @@ const schema = [
         </ul>
       </div>
       <div class="irm-hx__video" data-spotlight>
-        <video autoplay muted loop playsinline preload="metadata" poster={heroImg.src} aria-hidden="true">
+        <video autoplay muted loop playsinline preload="metadata" poster={poster.src} aria-hidden="true">
           <source src="/video/hero-silent-mobile.webm" type="video/webm" media="(max-width: 1023px)">
           <source src="/video/hero-silent-mobile.mp4" type="video/mp4" media="(max-width: 1023px)">
           <source src="/video/hero-silent.webm" type="video/webm">
@@ -134,7 +139,7 @@ const schema = [
     <button type="button" class="irm-video-modal__close" data-video-close aria-label="Cerrar vídeo">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
-    <video controls preload="metadata" playsinline poster={heroImg.src}>
+    <video controls preload="none" playsinline poster={poster.src}>
       <source src="/video/hero-alt.mp4" type="video/mp4">
     </video>
   </dialog>
