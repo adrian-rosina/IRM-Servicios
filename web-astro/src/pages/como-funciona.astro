@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroImagen from '../components/HeroImagen.astro';
+import heroImg from '../assets/hero/robot-cortacesped-bordes-pasillo-patio.webp';
 import RobotTrail from '../components/RobotTrail.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Icon from '../components/Icon.astro';
@@ -38,7 +40,7 @@ const schema = {
         </ul>
         <div class="irm-hero-ctas"><a href="/demostracion/" class="irm-btn irm-btn-primary">Pide tu demostración <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a href="/precios/" class="irm-btn irm-btn-secondary">Ver precios</a></div>
       </div>
-      <div class="irm-foto"><img src="/img/robot-cortacesped-bordes-pasillo-patio.webp" alt="Robot cortacésped sin cable perimetral junto a un borde, listo para empezar a cortar" loading="eager" fetchpriority="high"></div>
+      <div class="irm-foto"><HeroImagen src={heroImg} alt="Robot cortacésped sin cable perimetral junto a un borde, listo para empezar a cortar" /></div>
     </div>
   </section>
 

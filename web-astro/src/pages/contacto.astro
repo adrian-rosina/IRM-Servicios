@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroImagen from '../components/HeroImagen.astro';
+import heroImg from '../assets/robot-cortacesped-madrid-amanecer-hero.webp';
 import FormExtras from '../components/FormExtras.astro';
 import RobotTrail from '../components/RobotTrail.astro';
 import FaqSection from '../components/FaqSection.astro';
@@ -48,7 +50,7 @@ const faqs = [
           <a href={`https://wa.me/${NEGOCIO.whatsapp}`} class="irm-btn irm-btn-secondary">Escríbenos por WhatsApp</a>
         </div>
       </div>
-      <div class="irm-foto"><img src="/img/robot-cortacesped-madrid-amanecer-hero.webp" alt="Robot cortacésped IRM instalado en el jardín de un cliente en Madrid" loading="eager" fetchpriority="high"></div>
+      <div class="irm-foto"><HeroImagen src={heroImg} alt="Robot cortacésped IRM instalado en el jardín de un cliente en Madrid" /></div>
     </div>
   </section>
 

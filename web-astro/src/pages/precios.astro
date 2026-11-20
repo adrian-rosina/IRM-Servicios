@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroImagen from '../components/HeroImagen.astro';
+import heroImg from '../assets/hero/robot-cortacesped-valladolid-chalet.webp';
 import RobotTrail from '../components/RobotTrail.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { NEGOCIO, TRAMOS, precioDia, precioMes, conIva } from '../data/negocio';
@@ -51,7 +53,7 @@ const schema = [
       </ul>
 
       <figure class="irm-foto irm-foto--banner" style="margin:0 0 2.5rem">
-        <img src="/img/robot-cortacesped-valladolid-chalet.webp" alt="Robot cortacésped IRM instalado en el jardín de un chalet con césped recién cortado" loading="eager" fetchpriority="high">
+        <HeroImagen src={heroImg} alt="Robot cortacésped IRM instalado en el jardín de un chalet con césped recién cortado" />
       </figure>
 
       <div class="irm-grid irm-grid-2" data-stagger style="margin-top:2rem">

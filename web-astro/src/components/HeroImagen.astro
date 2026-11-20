@@ -1,0 +1,25 @@
+---
+// src/components/HeroImagen.astro — imagen principal de la cabecera de una página.
+//
+// Suele ser el elemento más grande de la primera pantalla (LCP). En vez de servir el archivo
+// original, Astro genera al compilar tres tamaños en WebP y el navegador descarga el que
+// necesita según el ancho de la pantalla (srcset + sizes). Se pide con prioridad alta y sin
+// carga diferida, porque se ve nada más entrar.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata; // imagen importada desde src/assets
+  alt: string;        // texto alternativo, obligatorio
+}
+const { src, alt } = Astro.props;
+---
+<Image
+  src={src}
+  alt={alt}
+  widths={[480, 800, 1200]}
+  quality={70}
+  sizes="(max-width: 1023px) 100vw, 600px"
+  loading="eager"
+  fetchpriority="high"
+/>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroImagen from '../../components/HeroImagen.astro';
+import heroImg from '../../assets/hero/robot-cortacesped-grandes-superficies-cenital.webp';
 import RobotTrail from '../../components/RobotTrail.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { NEGOCIO } from '../../data/negocio';
@@ -36,7 +38,7 @@ const schema = {
         </ul>
         <div class="irm-hero-ctas"><a href="/demostracion/" class="irm-btn irm-btn-primary">Pide una demostración <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a href={`tel:+34${NEGOCIO.telefono}`} class="irm-btn irm-btn-secondary">Llámanos</a></div>
       </div>
-      <div class="irm-foto irm-foto--insignia"><img src="/img/robot-cortacesped-grandes-superficies-cenital.webp" alt="Vista cenital de una finca con césped amplio cortado por el robot IRM" loading="eager" fetchpriority="high"><div class="irm-insignia">RENTING<strong>IRM</strong>PROFESIONAL</div></div>
+      <div class="irm-foto irm-foto--insignia"><HeroImagen src={heroImg} alt="Vista cenital de una finca con césped amplio cortado por el robot IRM" /><div class="irm-insignia">RENTING<strong>IRM</strong>PROFESIONAL</div></div>
     </div>
   </section>
 
