@@ -54,10 +54,12 @@ async function abrir(ruta, respuesta = { ok: true }) {
   const contexto = await navegador.newContext({ reducedMotion: 'reduce' });
   const pagina = await contexto.newPage();
   const peticiones = [];
+  const peticionesTipo = [];
   await pagina.route(/googletagmanager/, (r) => r.abort());
   await pagina.route(/\.(mp4|webm)(\?|$)/, (r) => r.abort());
   await pagina.route(APPS_SCRIPT, async (ruta) => {
-    peticiones.push(JSON.parse(ruta.request().postData() ?? '{}'));
+    peticiones.push(Object.fromEntries(new URLSearchParams(ruta.request().postData() ?? '')));
+    peticionesTipo.push(ruta.request().headers()['content-type'] ?? '');
     if (respuesta === 'caida') return ruta.abort('failed');
     if (respuesta === 'lenta') return; // no contesta nunca: tiene que saltar el tiempo máximo
     await ruta.fulfill({
@@ -69,7 +71,7 @@ async function abrir(ruta, respuesta = { ok: true }) {
   await pagina.goto(BASE + ruta, { waitUntil: 'load' });
   const form = pagina.locator('form[data-irm-form]');
   await form.scrollIntoViewIfNeeded();
-  return { pagina, form, peticiones, cerrar: () => contexto.close() };
+  return { pagina, form, peticiones, peticionesTipo, cerrar: () => contexto.close() };
 }
 
 async function rellenarContacto(form, datos = {}) {
@@ -122,7 +124,7 @@ test('E03 · al corregir un campo desaparece su error', async () => {
 });
 
 test('E04 · envío correcto: confirma, vacía el formulario y manda los datos esperados', async () => {
-  const { pagina, form, peticiones, cerrar } = await abrir('/contacto/?utm_source=meta&utm_campaign=otono&fbclid=abc123');
+  const { pagina, form, peticiones, peticionesTipo, cerrar } = await abrir('/contacto/?utm_source=meta&utm_campaign=otono&fbclid=abc123');
   await rellenarContacto(form, { email: 'prueba@ejemplo.es' });
   await enviar(form);
   await form.locator('.irm-form-status.is-ok').waitFor();
@@ -141,6 +143,7 @@ test('E04 · envío correcto: confirma, vacía el formulario y manda los datos e
   assert.ok(Number(p.t_ms) > 0);
   assert.equal('rgpd' in p, false);
   assert.equal('contacto_url' in p, false, 'el campo trampa no se envía');
+  assert.match(peticionesTipo[0], /^application\/x-www-form-urlencoded/, 'se envía como formulario, no como JSON');
   const eventos = await pagina.evaluate(() => (window.dataLayer || []).filter((e) => e.event === 'generate_lead'));
   assert.deepEqual(eventos, [{ event: 'generate_lead', fuente: 'web_contacto' }]);
   await cerrar();

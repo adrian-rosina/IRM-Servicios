@@ -5,7 +5,7 @@
 //   1. Valida los campos en el navegador (reglas de src/lib/lead.js) y marca los errores
 //      junto a cada campo, de forma que también los anuncien los lectores de pantalla.
 //   2. Descarta los envíos de robots (campo trampa de FormExtras.astro).
-//   3. Envía los datos en JSON al Apps Script (src/data/forms.ts) y lee su respuesta.
+//   3. Envía los datos al Apps Script (src/data/forms.ts) y lee su respuesta.
 //   4. Confirma al usuario, o le explica el error y le ofrece WhatsApp y teléfono.
 //
 // La URL del Apps Script y los datos de contacto se calculan al compilar y llegan al
@@ -172,11 +172,14 @@ import { NEGOCIO } from '../data/negocio';
         const reloj = setTimeout(() => corte.abort(), TIEMPO_MAX_MS);
 
         try {
-          // text/plain evita la petición previa (preflight) de CORS, que Apps Script no atiende.
+          // Se envía como un formulario HTML clásico (application/x-www-form-urlencoded):
+          // - no provoca la petición previa (preflight) de CORS, que Apps Script no atiende;
+          // - Apps Script lo recibe ya separado por campos en e.parameter.
+          // La versión anterior mandaba JSON como text/plain y el script no lo leía: los leads
+          // se guardaban vacíos (ver tests/apps-script.test.js, caso S03).
           const respuesta = await fetch(WEBHOOK, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(cuerpo),
+            body: new URLSearchParams(cuerpo),
             signal: corte.signal,
           });
           const resultado = await respuesta.json();

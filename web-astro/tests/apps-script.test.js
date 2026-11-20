@@ -8,13 +8,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import * as web from '../src/lib/lead.js';
 
 const CODIGO = readFileSync(new URL('../../apps-script/leads-irm.gs', import.meta.url), 'utf8');
 const CABECERAS_ANTIGUAS = 20; // columnas de la primera versión del script
 
 // Crea un "Google" de mentira y carga el script dentro.
-function cargarScript({ hojaExistente = false, falla = {} } = {}) {
+// `codigo` permite cargar otra versión del script (la antigua, para la prueba de regresión).
+function cargarScript({ hojaExistente = false, falla = {}, codigo = CODIGO } = {}) {
   const filas = hojaExistente ? [Array.from({ length: CABECERAS_ANTIGUAS }, (_, i) => `col${i + 1}`)] : null;
   const estado = { filas, correos: [], cache: new Map(), cabecerasNuevas: null };
   const rango = { setFontWeight: () => rango, setBackground: () => rango, setFontColor: () => rango,
@@ -36,11 +38,17 @@ function cargarScript({ hojaExistente = false, falla = {} } = {}) {
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (texto) => ({ texto, setMimeType() { return this; } }) },
   });
-  vm.runInContext(CODIGO, contexto);
+  vm.runInContext(codigo, contexto);
   const leer = (nombre) => vm.runInContext(nombre, contexto);
-  // Simula una petición POST como la que hace la web: JSON con Content-Type text/plain.
-  const post = (cuerpo, tipo = 'text/plain') =>
-    JSON.parse(leer('doPost')({ postData: { type: tipo, contents: JSON.stringify(cuerpo) }, parameter: {} }).texto);
+  // Simula una petición POST tal como la recibe Apps Script.
+  // 'form' (lo que manda la web): el cuerpo va codificado como formulario y los campos llegan en e.parameter.
+  // 'json' / 'text/plain' (Zapier, Make): el cuerpo es JSON y e.parameter llega vacío.
+  const post = (cuerpo, tipo = 'form') => {
+    const evento = tipo === 'form'
+      ? { postData: { type: 'application/x-www-form-urlencoded', contents: new URLSearchParams(cuerpo).toString() }, parameter: { ...cuerpo } }
+      : { postData: { type: tipo === 'json' ? 'application/json' : tipo, contents: JSON.stringify(cuerpo) }, parameter: {} };
+    return JSON.parse(leer('doPost')(evento).texto);
+  };
   return { estado, leer, post, columnas: leer('COLUMNS') };
 }
 
@@ -75,12 +83,21 @@ test('S02 · un lead correcto se guarda, se avisa por email y responde ok', () =
   assert.match(s.estado.correos[0].subject, /Nuevo lead · web_contacto · Ana Prueba/);
 });
 
-test('S03 · el JSON se lee aunque llegue como text/plain (así lo manda la web)', () => {
-  // Regresión: la primera versión solo leía el cuerpo si el tipo era application/json
-  // y los leads de la web se habrían guardado vacíos.
-  const s = cargarScript();
-  s.post(LEAD, 'text/plain;charset=utf-8');
-  assert.equal(celda(s, s.estado.filas[1], 'Teléfono'), '612 345 678');
+test('S03 · regresión: el script anterior guardaba vacíos los leads que mandaba la web', () => {
+  // La web publicada enviaba JSON como text/plain y el script solo leía JSON si el tipo era
+  // application/json: la fila se creaba sin nombre ni teléfono y el usuario veía «¡Recibido!».
+  const ANTIGUO = execSync('git show 6ad6a1f:apps-script/leads-irm.gs', { cwd: new URL('../..', import.meta.url) }).toString();
+  const viejo = cargarScript({ codigo: ANTIGUO });
+  viejo.post(LEAD, 'text/plain;charset=utf-8');
+  assert.equal(celda(viejo, viejo.estado.filas[1], 'Teléfono'), '', 'así fallaba');
+  // El formato que manda ahora la web lo entienden el script antiguo y el nuevo,
+  // así que la web corregida funciona aunque el script todavía no se haya actualizado.
+  const viejoForm = cargarScript({ codigo: ANTIGUO });
+  viejoForm.post(LEAD, 'form');
+  assert.equal(celda(viejoForm, viejoForm.estado.filas[1], 'Teléfono'), '612 345 678');
+  const nuevo = cargarScript();
+  nuevo.post(LEAD, 'text/plain;charset=utf-8');
+  assert.equal(celda(nuevo, nuevo.estado.filas[1], 'Teléfono'), '612 345 678', 'el nuevo también lee JSON en text/plain');
 });
 
 test('S04 · un formulario web con datos incorrectos se rechaza y no se guarda', () => {
@@ -129,7 +146,7 @@ test('S09 · un fallo interno responde con error genérico, sin detalles', () =>
 
 test('S10 · un lead de Meta Ads se guarda siempre, con sus nombres de campo', () => {
   const s = cargarScript();
-  const r = s.post({ lead_id: '123', full_name: 'Luis Meta', phone_number: '+34699111222', city: 'Getafe', ad_name: 'Otoño 2026' }, 'application/json');
+  const r = s.post({ lead_id: '123', full_name: 'Luis Meta', phone_number: '+34699111222', city: 'Getafe', ad_name: 'Otoño 2026' }, 'json');
   assert.deepEqual(r, { ok: true });
   const fila = s.estado.filas[1];
   assert.equal(celda(s, fila, 'Fuente'), 'meta_ads');
@@ -137,7 +154,7 @@ test('S10 · un lead de Meta Ads se guarda siempre, con sus nombres de campo', (
   assert.equal(celda(s, fila, 'Teléfono'), "'+34699111222", 'el + inicial se guarda como texto');
   assert.equal(celda(s, fila, 'Campaña'), 'Otoño 2026');
   // Aunque venga incompleto no se pierde: se anota un aviso
-  s.post({ fuente: 'meta_ads', full_name: 'Sin teléfono' }, 'application/json');
+  s.post({ fuente: 'meta_ads', full_name: 'Sin teléfono' }, 'json');
   assert.match(celda(s, s.estado.filas[2], 'Aviso'), /Datos incompletos: telefono/);
 });
 

@@ -205,10 +205,11 @@ function validarLead(datos, obligatorios) {
 // ───────────────────────── Auxiliares ─────────────────────────
 
 /**
- * Lee el cuerpo de la petición. La web lo manda como JSON con Content-Type text/plain
- * (así el navegador no hace la petición previa de CORS, que Apps Script no atiende);
- * Zapier lo manda como application/json. En los dos casos el cuerpo es JSON.
- * Si no lo es, se usan los parámetros de un formulario clásico.
+ * Lee el cuerpo de la petición en cualquiera de los dos formatos que llegan:
+ * - La web lo manda como formulario clásico (application/x-www-form-urlencoded):
+ *   Apps Script ya lo entrega separado por campos en e.parameter.
+ * - Zapier o Make lo mandan como JSON (application/json, o text/plain).
+ * Se intenta primero JSON y, si el cuerpo no lo es, se usan los parámetros.
  */
 function _leerCuerpo(e) {
   const texto = e && e.postData && e.postData.contents;
