@@ -372,6 +372,7 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-card.irm-price-card--dark .irm-checks--con-iconos .irm-check-ico{background:var(--irm-lima)}
 .irm-card.irm-price-card--dark .irm-checks--con-iconos .irm-check-ico svg{stroke:var(--irm-negro)}
 .irm-reparacion-card h3,.irm-reparacion-card h4{color:var(--irm-blanco)}
+[data-count-to]{display:inline-block;font-variant-numeric:tabular-nums;text-align:right}
 .irm-cifra-grande{font:800 clamp(6rem,4rem + 10vw,10rem)/1 var(--font-sans);color:var(--irm-lima);letter-spacing:-.05em;margin:.5rem 0;animation:irm-pulse 3s ease-in-out infinite}
 @keyframes irm-pulse{0%,100%{text-shadow:0 0 0 rgba(155,221,95,0)}50%{text-shadow:0 0 40px rgba(155,221,95,.4)}}
 .irm-cifra-grande small{font-size:.3em;font-weight:600;color:var(--irm-blanco);letter-spacing:0;display:block;margin-top:.5rem}

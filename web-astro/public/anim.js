@@ -62,7 +62,15 @@
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.4 });
 
   all().forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
-  counters().forEach(el => { el.textContent = '0'; counterIO.observe(el); });
+  // El contador empieza en 0: se reserva el ancho de la cifra final para que al cambiar el número
+  // no se mueva nada alrededor (CLS). Con cifras tabulares cada dígito mide 1ch más el espaciado.
+  counters().forEach(el => {
+    const n = String(Math.round(parseFloat(el.dataset.countTo))).length;
+    const ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+    el.style.minWidth = `calc(${n}ch + ${(n * ls).toFixed(2)}px)`;
+    el.textContent = '0';
+    counterIO.observe(el);
+  });
 
   // Fallback: lo que ya está en pantalla (o por encima) y siga oculto 2.5s tras cargar se activa.
   // Lo que queda por debajo se sigue animando al llegar con el scroll.
