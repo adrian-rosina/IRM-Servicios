@@ -102,10 +102,11 @@ test('E01 · enviar vacío no hace ninguna petición y marca los campos obligato
 });
 
 test('E02 · teléfono y email mal escritos dan su mensaje y no se envía', async () => {
-  const { form, peticiones, cerrar } = await abrir('/contacto/');
-  await rellenarContacto(form, { telefono: '6123', email: 'ana@' });
+  const { pagina, form, peticiones, cerrar } = await abrir('/contacto/');
+  await rellenarContacto(form, { telefono: '6123', email: 'ana@', municipio: '' });
   await enviar(form);
   await estado(form).waitFor({ state: 'visible' });
+  assert.equal(await pagina.evaluate(() => document.activeElement.name), 'telefono', 'el foco va al primer error en el orden de la pantalla');
   assert.match(await form.locator('#c-tel-error').innerText(), /teléfono válido/);
   assert.match(await form.locator('#c-email-error').innerText(), /Revisa el email/);
   assert.equal(peticiones.length, 0);
@@ -168,6 +169,10 @@ test('E06 · si el servidor falla sin detalle, se ofrece WhatsApp con los datos 
   const wa = decodeURIComponent(await estado(form).locator('a[href^="https://wa.me/"]').getAttribute('href'));
   assert.match(wa, /Nombre: PRUEBA Automática/);
   assert.match(wa, /Municipio: Pozuelo de Alarcón/);
+  const boton = estado(form).locator('a.irm-btn');
+  const [color, fondo] = await boton.evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+  assert.notEqual(color, fondo, 'el texto del botón se distingue del fondo');
+  assert.equal(color, 'rgb(255, 255, 255)');
   assert.equal(await form.locator('button[type="submit"]').isDisabled(), false, 'se puede reintentar');
   await cerrar();
 });

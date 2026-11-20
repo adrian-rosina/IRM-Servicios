@@ -103,7 +103,8 @@ import { NEGOCIO } from '../data/negocio';
         nombres.forEach((n) => ponerError(n, errores[n]));
         const n = nombres.length;
         mostrarEstado('err', `<strong>Revisa ${n === 1 ? 'el campo marcado' : `los ${n} campos marcados`}.</strong>`);
-        if (nombres[0]) campo(nombres[0])?.focus();
+        // El foco va al primer campo con error en el orden en que aparecen en pantalla
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       };
 
       const errorDeEnvio = (datos: Record<string, string>) => {

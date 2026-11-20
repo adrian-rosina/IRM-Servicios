@@ -494,6 +494,8 @@ main:focus{outline:none}
 .irm-form-status strong{display:block;margin-bottom:.2rem}
 .irm-form-status:focus{outline:none}
 .irm-form-status a{color:inherit;font-weight:600;text-decoration:underline}
+/* El botón de WhatsApp del aviso de error conserva su aspecto de botón (no el de enlace en rojo) */
+.irm-form-status a.irm-btn{color:var(--irm-blanco);text-decoration:none}
 @keyframes form-status-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* ============================================================
