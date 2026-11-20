@@ -27,7 +27,7 @@
 .irm-hx .irm-display__city::before{bottom:-.02em;height:.92em;left:-.02em;right:-.02em;transform:skewX(-6deg) scaleX(0);transform-origin:left;animation:irm-marker .7s .5s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes irm-marker{to{transform:skewX(-6deg) scaleX(1)}}
 
-.irm-hx__sub{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);color:#C9CDC8;line-height:1.55;max-width:44ch;margin:1.5rem 0 0}
+.irm-hx__sub{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);color:#C9CDC8;line-height:1.55;max-width:28.2em;margin:1.5rem 0 0}
 .irm-hx__sub strong{color:var(--irm-blanco);font-weight:600}
 .irm-hx__ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
 .irm-hx__btn-main{background:var(--irm-lima);color:var(--irm-negro)}

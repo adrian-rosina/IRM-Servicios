@@ -276,7 +276,7 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 .irm-hero-grid{display:grid;gap:2.5rem;align-items:center}
 @media(min-width:1024px){.irm-hero-grid{grid-template-columns:1.05fr .95fr;gap:4rem}}
 .irm-hero--big h1{font-size:var(--irm-cifra);line-height:.95;letter-spacing:-.04em;font-weight:700}
-.irm-hero .irm-entradilla{font-size:var(--irm-entradilla);max-width:52ch;margin-bottom:1.75rem}
+.irm-hero .irm-entradilla{font-size:var(--irm-entradilla);max-width:33.33em;margin-bottom:1.75rem}
 .irm-bg-negro .irm-hero .irm-entradilla{color:#D4D7D4}
 .irm-hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2rem}
 .irm-hero-tel{margin-top:1.5rem;display:flex;align-items:center;gap:.65rem;font-family:var(--font-sans);font-size:.875rem;color:var(--irm-gris)}
@@ -668,7 +668,7 @@ main:focus{outline:none}
    ============================================================ */
 
 /* Hero del blog */
-.irm-blog-hero h1{max-width:22ch}
+.irm-blog-hero h1{max-width:14.26em}
 .irm-blog-hero-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1.5rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--irm-gris)}
 .irm-blog-hero-meta strong{color:var(--irm-negro);font-weight:700;margin-right:.25em}
 .irm-blog-hero-meta__sep{opacity:.4}
@@ -716,7 +716,7 @@ main:focus{outline:none}
 .irm-post-breadcrumbs a:hover{color:var(--irm-bosque)}
 .irm-post-breadcrumbs span{color:var(--irm-gris)}
 .irm-post-badge{display:inline-block;background:var(--irm-lima);color:var(--irm-negro);padding:.35rem .75rem;border-radius:999px;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
-.irm-post-title{font-size:clamp(1.875rem,1.4rem + 2.5vw,3.25rem);line-height:1.1;letter-spacing:-.025em;max-width:22ch;margin:0 0 1rem}
+.irm-post-title{font-size:clamp(1.875rem,1.4rem + 2.5vw,3.25rem);line-height:1.1;letter-spacing:-.025em;max-width:14.26em;margin:0 0 1rem}
 .irm-post-excerpt{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.5;color:var(--irm-grafito);max-width:62ch;margin:0 0 2rem}
 .irm-post-meta{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;align-items:center;padding-top:1.5rem;border-top:1px solid rgba(20,22,21,.08)}
 .irm-post-author{display:flex;align-items:center;gap:.75rem}
@@ -810,7 +810,7 @@ main:focus{outline:none}
 .irm-display__city{position:relative;display:inline-block;color:var(--irm-negro);font-weight:700;z-index:0;padding:0 .08em}
 .irm-display__city::before{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.35em;background:var(--irm-lima);z-index:-1;transform:skewX(-6deg)}
 
-.irm-hero-sub{font-size:clamp(1.0625rem,.95rem + .4vw,1.1875rem);line-height:1.5;color:var(--irm-grafito);max-width:46ch;margin:0 0 1.75rem}
+.irm-hero-sub{font-size:clamp(1.0625rem,.95rem + .4vw,1.1875rem);line-height:1.5;color:var(--irm-grafito);max-width:29.5em;margin:0 0 1.75rem}
 .irm-hero-sub strong{color:var(--irm-negro);font-weight:600}
 
 .irm-price-display{display:inline-flex;align-items:stretch;gap:0;margin:0 0 1.75rem;background:var(--irm-negro);color:var(--irm-blanco);border-radius:16px;position:relative;overflow:hidden;box-shadow:0 20px 44px -18px rgba(20,22,21,.4),0 0 0 1px rgba(155,221,95,.1)}
@@ -874,7 +874,7 @@ main:focus{outline:none}
 /* ============================================================
    S9 · TIMELINE "Red IRM" — estaciones horizontales con Madrid como hub
    ============================================================ */
-.irm-zonas-timeline h2{max-width:24ch;line-height:1.1}
+.irm-zonas-timeline h2{max-width:15.5em;line-height:1.1}
 .irm-timeline-wrap{position:relative;margin-top:3rem;background:linear-gradient(135deg,#1A1D1B 0%,#141615 100%);border:1px solid rgba(255,255,255,.08);border-radius:var(--irm-radio-tarjeta);padding:clamp(1.5rem,3vw,2.5rem) 0;overflow:hidden}
 .irm-timeline-header{display:flex;flex-direction:column;gap:.3rem;padding:0 clamp(1.5rem,3vw,2.5rem);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;margin-bottom:2.5rem}
 .irm-timeline-title{font-size:.75rem;color:var(--irm-lima);font-weight:700}
@@ -923,7 +923,7 @@ main:focus{outline:none}
 /* ============================================================
    S9 · MAPA SVG (CSS legacy — mantener para compatibilidad)
    ============================================================ */
-.irm-zonas-map h2{max-width:20ch;line-height:1.05}
+.irm-zonas-map h2{max-width:12.92em;line-height:1.05}
 .irm-mapa-wrapper{position:relative;margin-top:3rem;background:linear-gradient(135deg,#1A1D1B 0%,#141615 100%);border:1px solid rgba(255,255,255,.08);border-radius:var(--irm-radio-tarjeta);padding:clamp(1.5rem,3vw,3rem);overflow:hidden}
 .irm-mapa-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(155,221,95,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(155,221,95,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
 .irm-mapa-wrapper::before,.irm-mapa-wrapper::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--irm-lima);pointer-events:none;z-index:2}
