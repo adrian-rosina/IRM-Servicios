@@ -339,6 +339,9 @@ body:has(.irm-hx:not(.irm-hx--light)) .irm-header:not(.is-scrolled){background:v
 /* Split 50/50 */
 .irm-split{display:grid;gap:2rem;align-items:center}
 @media(min-width:1024px){.irm-split{grid-template-columns:1fr 1fr;gap:3rem}}
+/* Una foto con aspect-ratio dentro de la rejilla calculaba su ancho a partir del alto de la fila y se salía
+   de la columna. Con width:100% el ancho manda y la altura sale de la proporción. */
+.irm-split > .irm-foto{width:100%;min-width:0}
 
 /* Steps */
 .irm-steps{display:grid;gap:1.5rem;counter-reset:step;margin-top:2rem}
