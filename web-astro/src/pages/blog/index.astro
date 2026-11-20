@@ -51,10 +51,10 @@ const faqs = [
     <div class="irm-container">
       <h1 class="irm-blog-list__title">Últimas publicaciones</h1>
 
-      <div class="irm-blog-filters" role="tablist" aria-label="Filtrar por categoría">
-        <button type="button" class="irm-blog-filter is-active" data-filter="all" role="tab" aria-selected="true">Todo</button>
+      <div class="irm-blog-filters" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="irm-blog-filter is-active" data-filter="all" aria-pressed="true">Todo</button>
         {categorias.map((cat) => (
-          <button type="button" class="irm-blog-filter" data-filter={slug(cat)} role="tab" aria-selected="false">{cat}</button>
+          <button type="button" class="irm-blog-filter" data-filter={slug(cat)} aria-pressed="false">{cat}</button>
         ))}
       </div>
 
@@ -85,8 +85,8 @@ const faqs = [
         filters.forEach((btn) => {
           btn.addEventListener('click', () => {
             const target = btn.getAttribute('data-filter');
-            filters.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
-            btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+            filters.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('is-active'); btn.setAttribute('aria-pressed', 'true');
             let visible = 0;
             cards.forEach((c) => {
               const match = target === 'all' || c.getAttribute('data-cat') === target;
