@@ -71,7 +71,11 @@
   // --- Montaje ------------------------------------------------------------
   document.documentElement.classList.add('irm-motion');
 
+  // Los titulares de la primera sección (la cabecera) no se animan: tienen que verse en el primer
+  // pintado, porque suelen ser el elemento más grande de la pantalla y marcan el LCP.
+  const cabecera = main.querySelector('section');
   main.querySelectorAll('h1, h2').forEach((t) => {
+    if (cabecera && cabecera.contains(t)) return;
     if (!t.closest('.irm-article') && !t.closest('form') && !t.closest('.irm-blog-card')) partirEnPalabras(t);
   });
 
