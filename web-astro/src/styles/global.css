@@ -1,11 +1,16 @@
 /* ============================================================
    IRM Servicios · v3 «Energía» · tokens, componentes, animaciones
    ============================================================ */
-/* Space Grotesk en versión variable: un solo archivo de 22 kB para todos los pesos (antes, cuatro de 13 kB) */
-@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2')}
-@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url('/fonts/space-mono-latin-400-normal.woff2') format('woff2')}
-@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url('/fonts/space-mono-latin-700-normal.woff2') format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2')}
+/* Space Grotesk en versión variable: un solo archivo de 22 kB para todos los pesos (antes, cuatro de 13 kB).
+   font-display: optional. Si la fuente no ha llegado en los primeros ~100 ms, esa visita se queda con la
+   de reserva en lugar de cambiar a mitad de lectura. Así el texto no se mueve aunque el equipo no tenga
+   Arial (Android, Linux), donde la fuente de reserva ajustada no se puede aplicar. Las dos fuentes
+   principales se precargan desde BaseLayout para que lleguen a tiempo; en las páginas siguientes ya
+   están en caché. */
+@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:optional;src:url('/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-display:optional;src:url('/fonts/space-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:optional;src:url('/fonts/space-mono-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:optional;src:url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2')}
 /* Fuente de reserva: Arial ajustada a las medidas de Space Grotesk. Es la que se ve hasta que llega
    la fuente web; al tener el mismo ancho medio y la misma altura, el cambio de fuente no mueve el texto (CLS).
    Los porcentajes salen de comparar el ancho medio de los caracteres y las métricas verticales de las dos fuentes.
