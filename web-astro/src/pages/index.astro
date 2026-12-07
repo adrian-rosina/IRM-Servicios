@@ -13,7 +13,7 @@ import '../styles/home.css';
 
 // Portada de la cabecera: es lo primero que se ve y el elemento más grande de la pantalla (LCP).
 // Se genera en cuatro anchos y el navegador elige según la pantalla: en un móvil baja la de 760 px
-// (unos 84 kB) en vez de la de 1080 px (171 kB). El vídeo se pone encima cuando ya ha cargado todo.
+// (90 kB) en vez de la de 1080 px (170 kB). El vídeo se pone encima más tarde (ver el script del final).
 const PORTADA_SIZES = '(max-width: 1023px) 100vw, 52vw';
 const portada = await getImage({ src: heroImg, width: 1440, widths: [480, 760, 1080, 1440], format: 'webp', quality: 68 });
 
@@ -172,14 +172,21 @@ const schema = [
 
       const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-      // Vídeo de cabecera: se carga cuando la página ya ha terminado de cargar, para que no compita con
-      // el CSS y el póster. Con «reducir movimiento» o «ahorro de datos» se queda el póster.
+      // Vídeo de cabecera. No va en el HTML para que no compita con la portada. Con «reducir movimiento»
+      // o «ahorro de datos» no se carga y se queda la portada.
+      // · En ordenador se carga cuando la página ha terminado de cargar.
+      // · En pantallas de hasta 1023 px, con la primera interacción (desplazarse, tocar o pulsar una tecla).
+      //   Ahí la portada y el vídeo ocupan el mismo recuadro y, por redondeo, Chrome puede contar el primer
+      //   fotograma del vídeo como un elemento algo mayor: el LCP pasaría a ser el vídeo, que llega mucho
+      //   después. Con la primera interacción el navegador deja de medir el LCP, así que ya no le afecta.
       const hero = document.querySelector('[data-hero-video]');
       const red = navigator.connection;
       const ahorro = red && (red.saveData || /(^|-)2g$/.test(red.effectiveType || ''));
+      const movil = matchMedia('(max-width: 1023px)').matches;
+      let cargado = false;
       const cargarHero = () => {
-        if (!hero || reduced || ahorro) return;
-        const movil = matchMedia('(max-width: 1023px)').matches;
+        if (!hero || reduced || ahorro || cargado) return;
+        cargado = true;
         const d = hero.dataset;
         [[movil ? d.movilWebm : d.webm, 'video/webm'], [movil ? d.movilMp4 : d.mp4, 'video/mp4']].forEach(([src, type]) => {
           const s = document.createElement('source');
@@ -189,7 +196,15 @@ const schema = [
         hero.load();
         hero.play().catch(() => {});
       };
-      if (document.readyState === 'complete') setTimeout(cargarHero, 0);
+      if (movil) {
+        const eventos = ['scroll', 'pointerdown', 'keydown'];
+        const alInteractuar = (e) => {
+          if (e.target instanceof Element && e.target.closest('[data-video-open]')) return; // abrir el vídeo completo no carga el de cabecera
+          eventos.forEach((t) => removeEventListener(t, alInteractuar, true));
+          cargarHero();
+        };
+        eventos.forEach((t) => addEventListener(t, alInteractuar, { capture: true, passive: true }));
+      } else if (document.readyState === 'complete') setTimeout(cargarHero, 0);
       else addEventListener('load', () => setTimeout(cargarHero, 0), { once: true });
 
       // Cursor spotlight sobre el video
