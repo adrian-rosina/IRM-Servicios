@@ -77,3 +77,6 @@ backups/*.gz
 *.zip
 *.code-workspace
 Modificaciones_video_web_IRM.pdf
+
+# Medición
+medicion/node_modules/

@@ -2,7 +2,7 @@
 
 Sitio web de IRM Servicios, empresa de renting anual de robots cortacésped con instalación, mantenimiento y averías incluidos. Zona principal: Comunidad de Madrid, con cobertura en Valladolid, Segovia, Toledo y Cádiz.
 
-Proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW).
+Proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW). La versión que describe la memoria es la etiqueta `entrega-final`.
 
 ## Estructura del repositorio
 
@@ -21,6 +21,7 @@ Proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW).
 │   ├── scripts/          Comprobación previa a publicar
 │   └── tests/            Pruebas unitarias y de extremo a extremo
 ├── apps-script/       Servidor de los formularios (Google Apps Script)
+├── medicion/          Scripts y resultados de las pruebas de rendimiento, accesibilidad, HTML, SEO… (ver su README)
 ├── prototipos/        Prototipo HTML y CSS de la primera entrega
 ├── theme/             Tema hijo de WordPress de la alternativa con Elementor (no se usa)
 └── imagenes/          Fotografías originales
@@ -50,6 +51,8 @@ npm run check      # antes de publicar: sin datos por confirmar y con integracio
 - `tests/apps-script.test.js` carga `apps-script/leads-irm.gs` con los servicios de Google simulados y comprueba validación, antispam, límite de envíos y escritura en la hoja.
 - `tests/e2e/formularios.e2e.mjs` abre la web compilada en Chrome con Playwright. Las peticiones al Apps Script se interceptan, así que no escribe en la hoja real. Necesita Chrome instalado.
 
+El resto de pruebas de la memoria (Lighthouse, axe-core, validador del W3C, CLS, responsive, teclado, cookies y SEO técnico) están en `medicion/`, con los resultados de la versión entregada.
+
 ## Formularios
 
 La web es estática, así que los cinco formularios envían los datos a un Google Apps Script que los guarda en una hoja de cálculo y avisa por correo.
@@ -73,7 +76,7 @@ Si cambia `apps-script/leads-irm.gs` hay que publicarlo otra vez en Google: Impl
 ## Marca
 
 - Paleta: lima `#9BDD5F`, negro `#141615`, hueso `#F2EFE6`, verde bosque `#155F06`.
-- Tipografías: Space Grotesk (títulos y texto), Space Mono (etiquetas) e Instrument Serif (destacados).
+- Tipografías: Space Grotesk en versión variable (títulos y texto), Space Mono (etiquetas) e Instrument Serif (destacados), servidas desde el propio dominio.
 - Las variables están en `web-astro/src/styles/global.css`.
 
 ## Licencia
