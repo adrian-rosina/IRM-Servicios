@@ -73,7 +73,7 @@ const schema = [
         </div>
       </div>
       <div class="irm-foto irm-zh__foto">
-        <Image src={d.imagen} alt={d.alt} widths={[640, 960, 1400]} sizes="(max-width: 1023px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+        <Image src={d.imagen} alt={d.alt} widths={[480, 720, 960, 1400]} sizes="(max-width: 1023px) calc(100vw - 2rem), 560px" loading="eager" fetchpriority="high" />
         {d.fotoLocal && <span class="irm-zh__tag"><Icon name="gps" class="irm-ico--sm" />{P}</span>}
       </div>
     </div>

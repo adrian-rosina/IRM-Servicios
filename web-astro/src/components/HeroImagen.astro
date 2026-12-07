@@ -5,21 +5,26 @@
 // original, Astro genera al compilar tres tamaños en WebP y el navegador descarga el que
 // necesita según el ancho de la pantalla (srcset + sizes). Se pide con prioridad alta y sin
 // carga diferida, porque se ve nada más entrar.
+//
+// «sizes» tiene que decir el ancho real al que se pinta la imagen; si dice más, el móvil descarga una
+// versión mayor de la que necesita. Por defecto: ancho de pantalla menos los márgenes del contenedor
+// hasta 1023 px, y unos 560 px en escritorio (columna de la cabecera). Cada página puede cambiarlo.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   src: ImageMetadata; // imagen importada desde src/assets
   alt: string;        // texto alternativo, obligatorio
+  sizes?: string;     // ancho al que se pinta, si no es el de la columna de la cabecera
 }
-const { src, alt } = Astro.props;
+const { src, alt, sizes = '(max-width: 1023px) calc(100vw - 2rem), 560px' } = Astro.props;
 ---
 <Image
   src={src}
   alt={alt}
-  widths={[480, 800, 1200]}
+  widths={[480, 720, 960, 1200, 1600]}
   quality={70}
-  sizes="(max-width: 1023px) 100vw, 600px"
+  sizes={sizes}
   loading="eager"
   fetchpriority="high"
 />
