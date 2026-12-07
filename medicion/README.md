@@ -52,9 +52,9 @@ node ../../IRM-Servicios/medicion/servidor-br.mjs dist 4322
 
 | Versión | Commit |
 |---|---|
-| Publicada el 14 de noviembre (la que está en producción hasta subir la nueva) | `b424882` |
+| Publicada el 14 de noviembre (en producción hasta el 7 de diciembre) | `b424882` |
 | Entregada en noviembre | `1b09f18` |
-| Entrega final | etiqueta `entrega-final` |
+| Entrega final (en producción desde el 7 de diciembre) | etiqueta `entrega-final` |
 
 ## Resultados
 
@@ -63,6 +63,6 @@ node ../../IRM-Servicios/medicion/servidor-br.mjs dist 4322
 | `lighthouse-final.json`, `lighthouse-publicada.json` | Mediana de 3 pasadas por plantilla, móvil y escritorio: puntuaciones, LCP, FCP, TBT, CLS, elemento que marca el LCP y sus fases |
 | `lighthouse-noviembre.json` | Lo mismo, solo móvil, de la versión entregada en noviembre |
 | `axe-*.json` | Resultado de axe-core por página y ancho |
-| `cls-*.log` | CLS por página a 412 y 1350 px (`cls-final-sin-arial.log`, simulando un equipo sin Arial) |
+| `cls-*.log` | CLS por página a 412 y 1350 px. Los que acaban en `-sin-arial` simulan un equipo sin Arial: la versión final, la anterior a `font-display: optional` y la de noviembre |
 | `responsive-*.txt`, `html-*.txt` | Resumen de scroll horizontal y de errores del W3C |
 | `navegador-final.json`, `seo-*.json` | Resultado de las comprobaciones en el navegador y de SEO técnico |
