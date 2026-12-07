@@ -9,6 +9,7 @@
     "lighthouse": "node lighthouse.mjs http://localhost:4321 resultados/lighthouse-final.json",
     "accesibilidad": "node accesibilidad.mjs http://localhost:4321 ../web-astro/dist resultados/axe-final.json",
     "cls": "node cls.mjs http://localhost:4321 ../web-astro/dist resultados/cls-final.log",
+    "cls:sin-arial": "node cls.mjs http://localhost:4321 ../web-astro/dist resultados/cls-final-sin-arial.log --sin-arial",
     "responsive": "node responsive.mjs http://localhost:4321 ../web-astro/dist",
     "navegador": "node navegador.mjs http://localhost:4321 ../web-astro/dist resultados/navegador-final.json",
     "seo": "node seo.mjs ../web-astro/dist",

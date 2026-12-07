@@ -26,6 +26,7 @@ En otra terminal, desde `medicion/`:
 | `npm run accesibilidad` | P3 Accesibilidad | axe-core en las 31 páginas a 1280 y 390 px |
 | `npm run html` | P4 Validación HTML | Validador Nu del W3C sobre los 32 HTML |
 | `npm run cls` | P6 Estabilidad visual | CLS con las fuentes retrasadas 1,5 s, a 412 y 1350 px |
+| `npm run cls:sin-arial` | P6 Estabilidad visual | Lo mismo en un equipo sin Arial (como Android o los servidores de PageSpeed) |
 | `npm run responsive` | P7 Responsive | Scroll horizontal en 7 anchos, con y sin «reducir movimiento» |
 | `npm run navegador` | P8 Teclado, P10 Cookies | Imágenes, errores de consola, teclado, menú móvil y banner de cookies |
 | `npm run seo` | P9 SEO técnico | Metadatos, encabezados, enlaces, imágenes, JSON-LD y sitemap |
@@ -62,6 +63,6 @@ node ../../IRM-Servicios/medicion/servidor-br.mjs dist 4322
 | `lighthouse-final.json`, `lighthouse-publicada.json` | Mediana de 3 pasadas por plantilla, móvil y escritorio: puntuaciones, LCP, FCP, TBT, CLS, elemento que marca el LCP y sus fases |
 | `lighthouse-noviembre.json` | Lo mismo, solo móvil, de la versión entregada en noviembre |
 | `axe-*.json` | Resultado de axe-core por página y ancho |
-| `cls-*.log` | CLS por página a 412 y 1350 px |
+| `cls-*.log` | CLS por página a 412 y 1350 px (`cls-final-sin-arial.log`, simulando un equipo sin Arial) |
 | `responsive-*.txt`, `html-*.txt` | Resumen de scroll horizontal y de errores del W3C |
 | `navegador-final.json`, `seo-*.json` | Resultado de las comprobaciones en el navegador y de SEO técnico |
