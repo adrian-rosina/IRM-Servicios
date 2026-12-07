@@ -8,7 +8,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
-import { execSync } from 'node:child_process';
 import * as web from '../src/lib/lead.js';
 
 const CODIGO = readFileSync(new URL('../../apps-script/leads-irm.gs', import.meta.url), 'utf8');
@@ -86,7 +85,9 @@ test('S02 · un lead correcto se guarda, se avisa por email y responde ok', () =
 test('S03 · regresión: el script anterior guardaba vacíos los leads que mandaba la web', () => {
   // La web publicada enviaba JSON como text/plain y el script solo leía JSON si el tipo era
   // application/json: la fila se creaba sin nombre ni teléfono y el usuario veía «¡Recibido!».
-  const ANTIGUO = execSync('git show 6ad6a1f:apps-script/leads-irm.gs', { cwd: new URL('../..', import.meta.url) }).toString();
+  // Copia del script tal como estaba publicado (commit 81360c5). Va en un archivo para que la prueba
+  // funcione también sin el historial de Git, por ejemplo al descargar el ZIP del repositorio.
+  const ANTIGUO = readFileSync(new URL('./fixtures/leads-irm-anterior.gs', import.meta.url), 'utf8');
   const viejo = cargarScript({ codigo: ANTIGUO });
   viejo.post(LEAD, 'text/plain;charset=utf-8');
   assert.equal(celda(viejo, viejo.estado.filas[1], 'Teléfono'), '', 'así fallaba');
