@@ -33,7 +33,7 @@ const zonas = defineCollection({
 
 const articulos = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/articulos' }),
-  schema: () => z.object({
+  schema: ({ image }) => z.object({
     titulo: z.string(),
     title: z.string().max(60),
     description: z.string().max(160),
@@ -41,7 +41,7 @@ const articulos = defineCollection({
     fecha: z.date(),
     actualizado: z.date().optional(),
     autor: z.string().default('IRM Servicios'),
-    portada: z.string().optional(),
+    portada: image().optional(), // en src/assets: Astro genera versiones de cada tamaño y falla si no existe
     alt: z.string().optional(),
     categoria: z.string().default('Guía'),
     minutos: z.number().int().positive().optional(),

@@ -5,7 +5,7 @@ description: "Robot cortacésped eléctrico frente a cortacésped de gasolina: r
 keyword: "robot cortacésped eléctrico"
 categoria: "Comparativa"
 minutos: 6
-portada: "/img/cortacesped-gasolina-jardin.webp"
+portada: "../../assets/blog/cortacesped-gasolina-jardin.webp"
 alt: "Cortacésped de gasolina empujado sobre el césped de un jardín"
 fecha: 2026-10-14
 actualizado: 2026-11-14

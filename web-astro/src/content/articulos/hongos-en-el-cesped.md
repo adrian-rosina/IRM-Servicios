@@ -5,7 +5,7 @@ description: "Hongos en el césped: cómo distinguir fusariosis, hilo rojo, corr
 keyword: "hongos en el césped"
 categoria: "Mantenimiento"
 minutos: 7
-portada: "/img/chalet-porche-cesped-testimonio.webp"
+portada: "../../assets/blog/chalet-porche-cesped-testimonio.webp"
 alt: "Césped sano y uniforme en el jardín de un chalet con porche"
 fecha: 2026-11-14
 autor: "IRM Servicios"

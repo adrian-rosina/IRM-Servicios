@@ -5,7 +5,7 @@ description: "Cómo funciona un robot cortacésped: desde que sale de su base ha
 keyword: "cómo funciona un robot cortacésped"
 categoria: "Guía"
 minutos: 7
-portada: "/img/robot-cortacesped-madrid-amanecer-hero.webp"
+portada: "../../assets/robot-cortacesped-madrid-amanecer-hero.webp"
 alt: "Robot cortacésped IRM funcionando sobre el césped al amanecer en un jardín de Madrid"
 fecha: 2026-10-14
 actualizado: 2026-11-14

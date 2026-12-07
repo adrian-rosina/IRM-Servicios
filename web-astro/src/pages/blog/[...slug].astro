@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { NEGOCIO } from '../../data/negocio';
 
@@ -30,7 +31,7 @@ const schema = [
     author: { '@type': 'Organization', name: post.data.autor, url: NEGOCIO.url },
     publisher: { '@type': 'Organization', name: NEGOCIO.nombre, url: NEGOCIO.url },
     mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(`/blog/${post.id}/`, Astro.site).toString() },
-    image: post.data.portada ? new URL(post.data.portada, Astro.site).toString() : undefined,
+    image: post.data.portada ? new URL(post.data.portada.src, Astro.site).toString() : undefined,
     keywords: [post.data.keyword, ...post.data.tags].join(', '),
     articleSection: post.data.categoria,
   },
@@ -47,7 +48,7 @@ const schema = [
 
 const fechaES = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
 ---
-<BaseLayout title={post.data.title} description={post.data.description} ogImage={post.data.portada} {schema}>
+<BaseLayout title={post.data.title} description={post.data.description} ogImage={post.data.portada?.src} {schema}>
   <!-- Barra de progreso de lectura -->
   <div class="irm-reading-progress" aria-hidden="true" data-reading-progress><span></span></div>
 
@@ -85,7 +86,7 @@ const fechaES = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', mon
     <!-- Portada full-width -->
     {post.data.portada && (
       <figure class="irm-post-cover">
-        <img src={post.data.portada} alt={post.data.alt ?? post.data.titulo} loading="eager" fetchpriority="high" />
+        <Image src={post.data.portada} alt={post.data.alt ?? post.data.titulo} widths={[480, 800, 1200, 1600]} sizes="100vw" quality={70} loading="eager" fetchpriority="high" />
       </figure>
     )}
 
@@ -144,7 +145,7 @@ const fechaES = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', mon
           {relacionados.map((p) => (
             <a href={`/blog/${p.id}/`} class="irm-blog-card">
               <div class="irm-blog-card__img">
-                {p.data.portada && <img src={p.data.portada} alt={p.data.alt ?? p.data.titulo} loading="lazy" />}
+                {p.data.portada && <Image src={p.data.portada} alt={p.data.alt ?? p.data.titulo} widths={[400, 800]} sizes="(max-width: 767px) 100vw, 400px" quality={70} loading="lazy" />}
                 <span class="irm-blog-card__badge">{p.data.categoria}</span>
               </div>
               <div class="irm-blog-card__body">

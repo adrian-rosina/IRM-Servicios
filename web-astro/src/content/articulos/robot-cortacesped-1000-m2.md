@@ -5,7 +5,7 @@ description: "Robot cortacésped 1000 m²: qué características necesita, cómo
 keyword: "robot cortacésped 1000 m²"
 categoria: "Guía"
 minutos: 6
-portada: "/img/chalet-cesped-grande.webp"
+portada: "../../assets/blog/chalet-cesped-grande.webp"
 alt: "Chalet blanco con palmeras junto a una gran extensión de césped"
 fecha: 2026-10-14
 actualizado: 2026-11-14

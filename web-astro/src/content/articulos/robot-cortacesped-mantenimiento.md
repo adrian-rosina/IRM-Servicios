@@ -5,7 +5,7 @@ description: "Mantenimiento del robot cortacésped: cuchillas, limpieza, base de
 keyword: "robot cortacésped mantenimiento"
 categoria: "Mantenimiento"
 minutos: 6
-portada: "/img/cambio-cuchillas-robot-cortacesped.webp"
+portada: "../../assets/blog/cambio-cuchillas-robot-cortacesped.webp"
 alt: "Técnico de IRM cambiando las cuchillas de un robot cortacésped durante el mantenimiento"
 fecha: 2026-10-14
 actualizado: 2026-11-14

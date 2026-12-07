@@ -5,7 +5,7 @@ description: "Mejor robot cortacésped sin cable perimetral: qué mirar antes de
 keyword: "mejor robot cortacésped sin cable perimetral"
 categoria: "Guía"
 minutos: 7
-portada: "/img/robot-cortacesped-bordes-pasillo-patio.webp"
+portada: "../../assets/hero/robot-cortacesped-bordes-pasillo-patio.webp"
 alt: "Robot cortacésped sin cable perimetral trabajando junto a un borde en un jardín de Madrid"
 fecha: 2026-10-11
 actualizado: 2026-11-14

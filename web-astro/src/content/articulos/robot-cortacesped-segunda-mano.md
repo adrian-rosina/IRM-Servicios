@@ -5,7 +5,7 @@ description: "Robot cortacésped de segunda mano: qué revisar antes de pagar, q
 keyword: "robot cortacésped segunda mano"
 categoria: "Comparativa"
 minutos: 7
-portada: "/img/robot-cortacesped-reparacion-mantenimiento.webp"
+portada: "../../assets/blog/robot-cortacesped-reparacion-mantenimiento.webp"
 alt: "Robot cortacésped abierto sobre una mesa durante una revisión del motor y la electrónica"
 fecha: 2026-11-14
 autor: "IRM Servicios"

@@ -5,7 +5,7 @@ description: "Robot cortacésped o jardinero: cuánto cuesta cada opción al añ
 keyword: "robot cortacésped o jardinero"
 categoria: "Comparativa"
 minutos: 6
-portada: "/img/jardineros-cesped-carretilla.webp"
+portada: "../../assets/blog/jardineros-cesped-carretilla.webp"
 alt: "Jardineros con uniforme verde trabajando sobre el césped de un jardín"
 fecha: 2026-10-11
 actualizado: 2026-11-14

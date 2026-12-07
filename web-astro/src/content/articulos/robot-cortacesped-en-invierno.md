@@ -5,7 +5,7 @@ description: "Robot cortacésped en invierno: cuándo deja de cortar, qué hacer
 keyword: "robot cortacésped en invierno"
 categoria: "Mantenimiento"
 minutos: 5
-portada: "/img/cesped-escarcha-invierno.webp"
+portada: "../../assets/blog/cesped-escarcha-invierno.webp"
 alt: "Césped de jardín cubierto de escarcha con hojas caídas junto a una valla"
 fecha: 2026-10-14
 actualizado: 2026-11-14
