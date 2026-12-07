@@ -1,0 +1,302 @@
+{
+ "/": {
+  "lcps": {
+   "movil": [
+    4203,
+    4144,
+    4055
+   ],
+   "escritorio": [
+    983,
+    981,
+    980
+   ]
+  },
+  "movil": {
+   "perf": 85,
+   "a11y": 97,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 4144,
+   "fcp": 1678,
+   "tbt": 71,
+   "cls": 0,
+   "si": 1711,
+   "el": "section.irm-hx > div.irm-hx__split > div.irm-hx__video > video",
+   "fases": {
+    "TTFB": 459,
+    "Load Delay": 845,
+    "Load Time": 468,
+    "Render Delay": 2371
+   }
+  },
+  "escritorio": {
+   "perf": 99,
+   "a11y": 97,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 981,
+   "fcp": 442,
+   "tbt": 0,
+   "cls": 0.002,
+   "si": 654,
+   "el": "section.irm-hx > div.irm-hx__split > div.irm-hx__video > video",
+   "fases": {
+    "TTFB": 121,
+    "Load Delay": 30,
+    "Load Time": 45,
+    "Render Delay": 785
+   }
+  }
+ },
+ "/contacto/": {
+  "lcps": {
+   "movil": [
+    4200,
+    4137,
+    4126
+   ],
+   "escritorio": [
+    802,
+    765,
+    763
+   ]
+  },
+  "movil": {
+   "perf": 86,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 4137,
+   "fcp": 1367,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1367,
+   "el": "div.irm-cookies__card > div.irm-cookies__view > div.irm-cookies__header > p.irm-cookies__text",
+   "fases": {
+    "TTFB": 456,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 3681
+   }
+  },
+  "escritorio": {
+   "perf": 100,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 765,
+   "fcp": 368,
+   "tbt": 0,
+   "cls": 0.004,
+   "si": 457,
+   "el": "section.irm-section > div.irm-container > div.irm-foto > img",
+   "fases": {
+    "TTFB": 123,
+    "Load Delay": 12,
+    "Load Time": 37,
+    "Render Delay": 594
+   }
+  }
+ },
+ "/precios/": {
+  "lcps": {
+   "movil": [
+    4185,
+    4128,
+    4053
+   ],
+   "escritorio": [
+    880,
+    862,
+    861
+   ]
+  },
+  "movil": {
+   "perf": 86,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 4128,
+   "fcp": 1354,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1354,
+   "el": "main#main > section.irm-section > div.irm-container > h1.m-in",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 3676
+   }
+  },
+  "escritorio": {
+   "perf": 99,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 862,
+   "fcp": 363,
+   "tbt": 0,
+   "cls": 0.006,
+   "si": 396,
+   "el": "section.irm-section > div.irm-container > figure.irm-foto > img",
+   "fases": {
+    "TTFB": 121,
+    "Load Delay": 89,
+    "Load Time": 60,
+    "Render Delay": 592
+   }
+  }
+ },
+ "/demostracion/": {
+  "lcps": {
+   "movil": [
+    2029,
+    2028,
+    2027
+   ],
+   "escritorio": [
+    415,
+    411,
+    410
+   ]
+  },
+  "movil": {
+   "perf": 99,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2028,
+   "fcp": 1352,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1352,
+   "el": "section.irm-section > div.irm-container > div > p.irm-entradilla",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 1577
+   }
+  },
+  "escritorio": {
+   "perf": 100,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 411,
+   "fcp": 363,
+   "tbt": 0,
+   "cls": 0.002,
+   "si": 375,
+   "el": "section.irm-section > div.irm-container > div > h1.m-in",
+   "fases": {
+    "TTFB": 121,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 290
+   }
+  }
+ },
+ "/robot-cortacesped-valladolid/": {
+  "lcps": {
+   "movil": [
+    2479,
+    2402,
+    2401
+   ],
+   "escritorio": [
+    523,
+    522,
+    521
+   ]
+  },
+  "movil": {
+   "perf": 97,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2402,
+   "fcp": 1502,
+   "tbt": 0,
+   "cls": 0.053,
+   "si": 1502,
+   "el": "section.irm-section > div.irm-container > div.irm-zh__text > h1.m-in",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 1951
+   }
+  },
+  "escritorio": {
+   "perf": 100,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 522,
+   "fcp": 402,
+   "tbt": 0,
+   "cls": 0.002,
+   "si": 419,
+   "el": "section.irm-section > div.irm-container > div.irm-zh__text > h1.m-in",
+   "fases": {
+    "TTFB": 121,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 401
+   }
+  }
+ },
+ "/blog/robot-cortacesped-o-jardinero/": {
+  "lcps": {
+   "movil": [
+    3604,
+    3458,
+    3454
+   ],
+   "escritorio": [
+    683,
+    681,
+    645
+   ]
+  },
+  "movil": {
+   "perf": 91,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 3458,
+   "fcp": 908,
+   "tbt": 106,
+   "cls": 0,
+   "si": 1012,
+   "el": "main#main > article.irm-post > figure.irm-post-cover > img",
+   "fases": {
+    "TTFB": 454,
+    "Load Delay": 240,
+    "Load Time": 320,
+    "Render Delay": 2444
+   }
+  },
+  "escritorio": {
+   "perf": 100,
+   "a11y": 95,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 681,
+   "fcp": 362,
+   "tbt": 0,
+   "cls": 0.002,
+   "si": 383,
+   "el": "main#main > article.irm-post > figure.irm-post-cover > img",
+   "fases": {
+    "TTFB": 121,
+    "Load Delay": 24,
+    "Load Time": 36,
+    "Render Delay": 501
+   }
+  }
+ }
+}

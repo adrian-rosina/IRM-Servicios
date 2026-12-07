@@ -1,0 +1,7 @@
+comprobaciones: 434 · con scroll horizontal: 6
+reduce / a 1024 px: +363 px
+reduce /precios/ a 1024 px: +436 px
+reduce / a 1280 px: +163 px
+reduce /precios/ a 1280 px: +259 px
+reduce / a 1440 px: +83 px
+reduce /precios/ a 1440 px: +179 px

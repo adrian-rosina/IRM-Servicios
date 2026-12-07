@@ -1,0 +1,6 @@
+/                                        movil      rend  94  LCP 2.94 s  FCP 1.67 s  TBT 0  CLS 0  acc 100  bp 100  seo 100  (ction.irm-hx > div.irm-hx__split > div.irm-hx__video > video)
+/contacto/                               movil      rend  96  LCP 2.70 s  FCP 1.50 s  TBT 0  CLS 0  acc 100  bp 100  seo 100  (ookies__view > div.irm-cookies__header > p.irm-cookies__text)
+/precios/                                movil      rend  97  LCP 2.55 s  FCP 1.35 s  TBT 50  CLS 0  acc 100  bp 100  seo 100  (ain#main > section.irm-section > div.irm-container > h1.m-in)
+/demostracion/                           movil      rend  99  LCP 2.03 s  FCP 1.50 s  TBT 0  CLS 0  acc 100  bp 100  seo 100  (ion.irm-section > div.irm-container > div > p.irm-entradilla)
+/robot-cortacesped-valladolid/           movil      rend  97  LCP 2.40 s  FCP 1.50 s  TBT 0  CLS 0  acc 100  bp 100  seo 100  (irm-section > div.irm-container > div.irm-zh__text > h1.m-in)
+/blog/robot-cortacesped-o-jardinero/     movil      rend  91  LCP 3.45 s  FCP 1.36 s  TBT 0  CLS 0  acc 100  bp 100  seo 100  (main#main > article.irm-post > figure.irm-post-cover > img)

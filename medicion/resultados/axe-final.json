@@ -1,0 +1,418 @@
+{
+ "/@1280": {
+  "passes": 52,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:175"
+  ]
+ },
+ "/aviso-legal/@1280": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": []
+ },
+ "/blog/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:12"
+  ]
+ },
+ "/blog/como-funciona-robot-cortacesped/@1280": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/hongos-en-el-cesped/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:10"
+  ]
+ },
+ "/blog/mejor-robot-cortacesped-sin-cable-perimetral/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-1000-m2/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-electrico/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-en-invierno/@1280": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-mantenimiento/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-o-jardinero/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-segunda-mano/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:10"
+  ]
+ },
+ "/como-funciona/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:66"
+  ]
+ },
+ "/como-funciona/jardines-con-pendiente/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:28"
+  ]
+ },
+ "/contacto/@1280": {
+  "passes": 51,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:67"
+  ]
+ },
+ "/demostracion/@1280": {
+  "passes": 51,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:38"
+  ]
+ },
+ "/gracias/@1280": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": []
+ },
+ "/lp/fincas-bodas-2027/@1280": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:15"
+  ]
+ },
+ "/lp/ultimas-instalaciones-2026/@1280": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:15"
+  ]
+ },
+ "/politica-de-cookies/@1280": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": []
+ },
+ "/politica-de-privacidad/@1280": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": []
+ },
+ "/precios/@1280": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:67"
+  ]
+ },
+ "/preguntas-frecuentes/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": []
+ },
+ "/profesionales/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:44"
+  ]
+ },
+ "/profesionales/campos-de-futbol/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:36"
+  ]
+ },
+ "/profesionales/fincas-de-bodas-y-eventos/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:49"
+  ]
+ },
+ "/robot-cortacesped-cadiz/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:56"
+  ]
+ },
+ "/robot-cortacesped-segovia/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-toledo/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-valladolid/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:57"
+  ]
+ },
+ "/zonas/@1280": {
+  "passes": 46,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:20"
+  ]
+ },
+ "/@390": {
+  "passes": 51,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:168"
+  ]
+ },
+ "/aviso-legal/@390": {
+  "passes": 44,
+  "violations": [],
+  "incomplete": []
+ },
+ "/blog/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/como-funciona-robot-cortacesped/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/hongos-en-el-cesped/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:14"
+  ]
+ },
+ "/blog/mejor-robot-cortacesped-sin-cable-perimetral/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-1000-m2/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-electrico/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:15"
+  ]
+ },
+ "/blog/robot-cortacesped-en-invierno/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-mantenimiento/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-o-jardinero/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:12"
+  ]
+ },
+ "/blog/robot-cortacesped-segunda-mano/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:14"
+  ]
+ },
+ "/como-funciona/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:60"
+  ]
+ },
+ "/como-funciona/jardines-con-pendiente/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:24"
+  ]
+ },
+ "/contacto/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:66"
+  ]
+ },
+ "/demostracion/@390": {
+  "passes": 50,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:35"
+  ]
+ },
+ "/gracias/@390": {
+  "passes": 44,
+  "violations": [],
+  "incomplete": []
+ },
+ "/lp/fincas-bodas-2027/@390": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:15"
+  ]
+ },
+ "/lp/ultimas-instalaciones-2026/@390": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:15"
+  ]
+ },
+ "/politica-de-cookies/@390": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:8"
+  ]
+ },
+ "/politica-de-privacidad/@390": {
+  "passes": 44,
+  "violations": [],
+  "incomplete": []
+ },
+ "/precios/@390": {
+  "passes": 49,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:61"
+  ]
+ },
+ "/preguntas-frecuentes/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": []
+ },
+ "/profesionales/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:40"
+  ]
+ },
+ "/profesionales/campos-de-futbol/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:33"
+  ]
+ },
+ "/profesionales/fincas-de-bodas-y-eventos/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:44"
+  ]
+ },
+ "/robot-cortacesped-cadiz/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-segovia/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:47"
+  ]
+ },
+ "/robot-cortacesped-toledo/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:48"
+  ]
+ },
+ "/robot-cortacesped-valladolid/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:51"
+  ]
+ },
+ "/zonas/@390": {
+  "passes": 45,
+  "violations": [],
+  "incomplete": [
+   "color-contrast:20"
+  ]
+ }
+}

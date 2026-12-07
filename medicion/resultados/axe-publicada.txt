@@ -1,0 +1,6 @@
+axe-core 4.14.1 · comprobaciones: 62 · sin incumplimientos: 0
+  color-contrast (serious): 62 comprobaciones, 94 elementos
+  region (moderate): 62 comprobaciones, 62 elementos
+  heading-order (moderate): 60 comprobaciones, 70 elementos
+  empty-table-header (minor): 2 comprobaciones, 2 elementos
+  scrollable-region-focusable (serious): 8 comprobaciones, 12 elementos

@@ -1,0 +1,164 @@
+{
+ "/": {
+  "lcps": {
+   "movil": [
+    3002,
+    2939,
+    2925
+   ]
+  },
+  "movil": {
+   "perf": 94,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2939,
+   "fcp": 1671,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1671,
+   "el": "section.irm-hx > div.irm-hx__split > div.irm-hx__video > video",
+   "fases": {
+    "TTFB": 457,
+    "Load Delay": 276,
+    "Load Time": 239,
+    "Render Delay": 1967
+   }
+  }
+ },
+ "/contacto/": {
+  "lcps": {
+   "movil": [
+    2704,
+    2702,
+    2702
+   ]
+  },
+  "movil": {
+   "perf": 96,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2702,
+   "fcp": 1503,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1503,
+   "el": "div.irm-cookies__card > div.irm-cookies__view > div.irm-cookies__header > p.irm-cookies__text",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 2251
+   }
+  }
+ },
+ "/precios/": {
+  "lcps": {
+   "movil": [
+    2553,
+    2552,
+    2550
+   ]
+  },
+  "movil": {
+   "perf": 97,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2552,
+   "fcp": 1353,
+   "tbt": 50,
+   "cls": 0,
+   "si": 1353,
+   "el": "main#main > section.irm-section > div.irm-container > h1.m-in",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 2101
+   }
+  }
+ },
+ "/demostracion/": {
+  "lcps": {
+   "movil": [
+    2034,
+    2029,
+    2025
+   ]
+  },
+  "movil": {
+   "perf": 99,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2029,
+   "fcp": 1503,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1503,
+   "el": "section.irm-section > div.irm-container > div > p.irm-entradilla",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 1578
+   }
+  }
+ },
+ "/robot-cortacesped-valladolid/": {
+  "lcps": {
+   "movil": [
+    2402,
+    2401,
+    2402
+   ]
+  },
+  "movil": {
+   "perf": 97,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 2401,
+   "fcp": 1502,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1502,
+   "el": "section.irm-section > div.irm-container > div.irm-zh__text > h1.m-in",
+   "fases": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 1951
+   }
+  }
+ },
+ "/blog/robot-cortacesped-o-jardinero/": {
+  "lcps": {
+   "movil": [
+    3603,
+    3454,
+    3452
+   ]
+  },
+  "movil": {
+   "perf": 91,
+   "a11y": 100,
+   "bp": 100,
+   "seo": 100,
+   "lcp": 3454,
+   "fcp": 1356,
+   "tbt": 0,
+   "cls": 0,
+   "si": 1356,
+   "el": "main#main > article.irm-post > figure.irm-post-cover > img",
+   "fases": {
+    "TTFB": 452,
+    "Load Delay": 219,
+    "Load Time": 384,
+    "Render Delay": 2399
+   }
+  }
+ }
+}

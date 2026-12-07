@@ -1,0 +1,2149 @@
+{
+ "/@1280": {
+  "passes": 50,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:175"
+  ]
+ },
+ "/aviso-legal/@1280": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/blog/@1280": {
+  "passes": 46,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "a[href$=\"hongos-en-el-cesped/\"] > .irm-blog-card__body > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:12"
+  ]
+ },
+ "/blog/como-funciona-robot-cortacesped/@1280": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/hongos-en-el-cesped/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:10"
+  ]
+ },
+ "/blog/mejor-robot-cortacesped-sin-cable-perimetral/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-1000-m2/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-electrico/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-en-invierno/@1280": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-mantenimiento/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-o-jardinero/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-segunda-mano/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "n": 1,
+    "nodes": [
+     "table:nth-child(12) > thead > tr > th:nth-child(1)"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:10"
+  ]
+ },
+ "/como-funciona/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:66"
+  ]
+ },
+ "/como-funciona/jardines-con-pendiente/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:28"
+  ]
+ },
+ "/contacto/@1280": {
+  "passes": 48,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "div:nth-child(1) > h4",
+     ".irm-footer-grid > div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:67"
+  ]
+ },
+ "/demostracion/@1280": {
+  "passes": 49,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:39"
+  ]
+ },
+ "/gracias/@1280": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/lp/fincas-bodas-2027/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:16"
+  ]
+ },
+ "/lp/ultimas-instalaciones-2026/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:16"
+  ]
+ },
+ "/politica-de-cookies/@1280": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/politica-de-privacidad/@1280": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/precios/@1280": {
+  "passes": 48,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-price-card--dark > div > .irm-cifra-tramo > span",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:67"
+  ]
+ },
+ "/preguntas-frecuentes/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/profesionales/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:44"
+  ]
+ },
+ "/profesionales/campos-de-futbol/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:36"
+  ]
+ },
+ "/profesionales/fincas-de-bodas-y-eventos/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:49"
+  ]
+ },
+ "/robot-cortacesped-cadiz/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:56"
+  ]
+ },
+ "/robot-cortacesped-segovia/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-toledo/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-valladolid/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:57"
+  ]
+ },
+ "/zonas/@1280": {
+  "passes": 44,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:20"
+  ]
+ },
+ "/@390": {
+  "passes": 49,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:168"
+  ]
+ },
+ "/aviso-legal/@390": {
+  "passes": 42,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/blog/@390": {
+  "passes": 45,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "a[href$=\"hongos-en-el-cesped/\"] > .irm-blog-card__body > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/como-funciona-robot-cortacesped/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/hongos-en-el-cesped/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     "table"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:14"
+  ]
+ },
+ "/blog/mejor-robot-cortacesped-sin-cable-perimetral/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     "table"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-1000-m2/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     "table"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-electrico/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     "table"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:15"
+  ]
+ },
+ "/blog/robot-cortacesped-en-invierno/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:11"
+  ]
+ },
+ "/blog/robot-cortacesped-mantenimiento/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     "table"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:14"
+  ]
+ },
+ "/blog/robot-cortacesped-o-jardinero/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     "table:nth-child(5)",
+     "table:nth-child(12)"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:12"
+  ]
+ },
+ "/blog/robot-cortacesped-segunda-mano/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-post-breadcrumbs > span:nth-child(5)",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "n": 1,
+    "nodes": [
+     "table:nth-child(12) > thead > tr > th:nth-child(1)"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     "table:nth-child(9)",
+     "table:nth-child(12)"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:14"
+  ]
+ },
+ "/como-funciona/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:60"
+  ]
+ },
+ "/como-funciona/jardines-con-pendiente/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:24"
+  ]
+ },
+ "/contacto/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "div:nth-child(1) > h4",
+     ".irm-footer-grid > div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:66"
+  ]
+ },
+ "/demostracion/@390": {
+  "passes": 48,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:36"
+  ]
+ },
+ "/gracias/@390": {
+  "passes": 42,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/lp/fincas-bodas-2027/@390": {
+  "passes": 46,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:16"
+  ]
+ },
+ "/lp/ultimas-instalaciones-2026/@390": {
+  "passes": 46,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "label[for=\"rgpd\"] > a[href$=\"politica-de-privacidad/\"]",
+     ".irm-form-grid > .irm-nota",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 2,
+    "nodes": [
+     "form > h3",
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:16"
+  ]
+ },
+ "/politica-de-cookies/@390": {
+  "passes": 46,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "n": 3,
+    "nodes": [
+     "table:nth-child(11)",
+     "table:nth-child(14)",
+     "table:nth-child(17)"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:8"
+  ]
+ },
+ "/politica-de-privacidad/@390": {
+  "passes": 42,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/precios/@390": {
+  "passes": 47,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "nodes": [
+     ".irm-price-card--dark > div > .irm-cifra-tramo > span",
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:61"
+  ]
+ },
+ "/preguntas-frecuentes/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1"
+  ]
+ },
+ "/profesionales/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:40"
+  ]
+ },
+ "/profesionales/campos-de-futbol/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:33"
+  ]
+ },
+ "/profesionales/fincas-de-bodas-y-eventos/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:44"
+  ]
+ },
+ "/robot-cortacesped-cadiz/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:52"
+  ]
+ },
+ "/robot-cortacesped-segovia/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:47"
+  ]
+ },
+ "/robot-cortacesped-toledo/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:48"
+  ]
+ },
+ "/robot-cortacesped-valladolid/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:51"
+  ]
+ },
+ "/zonas/@390": {
+  "passes": 43,
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "nodes": [
+     ".irm-footer-link"
+    ]
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     "div:nth-child(2) > h4"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "n": 1,
+    "nodes": [
+     ".irm-fab-wa"
+    ]
+   }
+  ],
+  "incomplete": [
+   "aria-prohibited-attr:1",
+   "color-contrast:20"
+  ]
+ }
+}

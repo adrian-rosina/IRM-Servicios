@@ -1,0 +1,86 @@
+{
+ "paginas": 31,
+ "imagenes": {
+  "total": 358,
+  "pendientes": 94,
+  "rotas": []
+ },
+ "consola": [],
+ "teclado": {
+  "primera": {
+   "tag": "a",
+   "texto": "Saltar al contenido",
+   "href": "#main",
+   "foco": true,
+   "visible": false
+  },
+  "paradas": [
+   "a[Saltar al contenido] NO-VISIBLE",
+   "a[info@irmservicios.com]",
+   "a[IRM Servicios en Instagram]",
+   "a[IRM Servicios en Facebook]",
+   "a[IRM Servicios, inicio]",
+   "a[Cómo funciona]",
+   "a[Jardines con pendiente]",
+   "a[Precios]",
+   "a[Profesionales]",
+   "a[Fincas de bodas y eventos]",
+   "a[Campos de fútbol]",
+   "a[Contacto]",
+   "a[Llamar al 652 33 19 68]",
+   "a[Reserva tu robot]"
+  ],
+  "salto": {
+   "href": "#main",
+   "focoTras": "main",
+   "hash": "#main"
+  },
+  "menuMovil": {
+   "expandido": "true",
+   "trasEscape": "false"
+  }
+ },
+ "cookies": {
+  "sinElegir": {
+   "bannerAlEntrar": true,
+   "gtmAntesDeElegir": 0,
+   "gtmTrasElegir": false,
+   "consent": null,
+   "modoConsentimiento": [
+    "default:denied/denied"
+   ],
+   "bannerEnSegundaVisita": true,
+   "gtmTotal": 0
+  },
+  "rechazar": {
+   "bannerAlEntrar": true,
+   "gtmAntesDeElegir": 0,
+   "gtmTrasElegir": false,
+   "consent": {
+    "analytics": false,
+    "marketing": false
+   },
+   "modoConsentimiento": [
+    "default:denied/denied",
+    "update:denied/denied"
+   ],
+   "bannerEnSegundaVisita": false,
+   "gtmTotal": 0
+  },
+  "aceptar": {
+   "bannerAlEntrar": true,
+   "gtmAntesDeElegir": 0,
+   "gtmTrasElegir": true,
+   "consent": {
+    "analytics": true,
+    "marketing": true
+   },
+   "modoConsentimiento": [
+    "default:denied/denied",
+    "update:granted/granted"
+   ],
+   "bannerEnSegundaVisita": false,
+   "gtmTotal": 2
+  }
+ }
+}

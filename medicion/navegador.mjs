@@ -11,21 +11,27 @@ const browser = await abrirChrome();
 const rep = { paginas: urls.length };
 
 // 1. Imágenes cargadas y errores de consola (1280 y 390 px)
-rep.imagenes = { total: 0, rotas: [] }; rep.consola = [];
+rep.imagenes = { total: 0, pendientes: 0, rotas: [] }; rep.consola = [];
 for (const w of [1280, 390]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
   await ctx.route(/\.(mp4|webm)(\?|$)/, (r) => r.abort());
   await ctx.route(/googletagmanager|script\.google\.com/, (r) => r.abort());
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !/mp4|webm|ERR_FAILED/.test(m.text())) rep.consola.push(page.url().replace(base, '') + ': ' + m.text().slice(0, 120)); });
+  page.on('response', (res) => { if (res.request().resourceType() === 'image' && res.status() >= 400) rep.imagenes.rotas.push(`${page.url().replace(base, '')}@${w}: ${res.url().replace(base, '')} (HTTP ${res.status()})`); });
+  page.on('requestfailed', (req) => { if (req.resourceType() === 'image') rep.imagenes.rotas.push(`${page.url().replace(base, '')}@${w}: ${req.url().replace(base, '')} (falla la petición)`); });
   page.on('pageerror', (e) => rep.consola.push(page.url().replace(base, '') + ': EXCEPCIÓN ' + String(e).slice(0, 120)));
   for (const u of urls) {
     await page.goto(base + u, { waitUntil: 'load' });
     await page.evaluate(async () => { for (let y = 0; y <= document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
     await page.waitForLoadState('networkidle');
-    const r = await page.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0 })));
+    // Rota: la petición falla, el servidor responde con error o el archivo llega pero no se puede mostrar.
+    // Las imágenes con carga diferida que no han entrado en pantalla (por ejemplo, en un carrusel horizontal)
+    // todavía no se han pedido: se cuentan aparte como pendientes, no como rotas.
+    const r = await page.evaluate(() => [...document.images].map((i) => ({ src: i.currentSrc || i.src, cargada: i.complete, rota: i.complete && i.naturalWidth === 0 })));
     rep.imagenes.total += r.length;
-    r.filter((i) => !i.ok).forEach((i) => rep.imagenes.rotas.push(`${u}@${w}: ${i.src.replace(base, '')}`));
+    rep.imagenes.pendientes += r.filter((i) => !i.cargada).length;
+    r.filter((i) => i.rota).forEach((i) => rep.imagenes.rotas.push(`${u}@${w}: ${i.src.replace(base, '')}`));
   }
   await ctx.close();
 }
