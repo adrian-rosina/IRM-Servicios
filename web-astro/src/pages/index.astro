@@ -8,11 +8,14 @@ import { TESTIMONIOS } from '../data/testimonios';
 import { Image, getImage } from 'astro:assets';
 import { NEGOCIO, TRAMOS, ZONAS, precioDia, conIva, FICHA_GOOGLE } from '../data/negocio';
 import heroImg from '../assets/robot-cortacesped-madrid-amanecer-hero.webp';
+import cenitalImg from '../assets/finca-cesped-cenital-dron.webp';
 import '../styles/home.css';
 
-// Imagen fija del vídeo de la cabecera: es el elemento más grande de la primera pantalla (LCP).
-// Se genera una versión reducida al compilar y se precarga desde el <head>.
-const poster = await getImage({ src: heroImg, width: 1080, format: 'webp', quality: 68 });
+// Portada de la cabecera: es lo primero que se ve y el elemento más grande de la pantalla (LCP).
+// Se genera en cuatro anchos y el navegador elige según la pantalla: en un móvil baja la de 760 px
+// (unos 84 kB) en vez de la de 1080 px (171 kB). El vídeo se pone encima cuando ya ha cargado todo.
+const PORTADA_SIZES = '(max-width: 1023px) 100vw, 52vw';
+const portada = await getImage({ src: heroImg, width: 1440, widths: [480, 760, 1080, 1440], format: 'webp', quality: 68 });
 
 const title = 'Alquiler de robots cortacésped en Madrid | Renting · IRM';
 const description = 'Renting anual de robot cortacésped en Madrid desde 660 €/año + IVA: instalación sin cable, mantenimiento y averías incluidos. Si falla, otro en menos de 7 días.';
@@ -81,7 +84,7 @@ const schema = [
 ];
 ---
 <BaseLayout {title} {description} {schema}>
-  <link slot="head" rel="preload" as="image" href={poster.src} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" imagesrcset={portada.srcSet.attribute} imagesizes={PORTADA_SIZES} fetchpriority="high" />
 
   <!-- S1 · HERO partido oscuro: texto a la izquierda · vídeo a la derecha -->
   <section class="irm-hx irm-hx--light">
@@ -106,12 +109,12 @@ const schema = [
         </ul>
       </div>
       <div class="irm-hx__video" data-spotlight>
-        <video autoplay muted loop playsinline preload="metadata" poster={poster.src} aria-hidden="true">
-          <source src="/video/hero-silent-mobile.webm" type="video/webm" media="(max-width: 1023px)">
-          <source src="/video/hero-silent-mobile.mp4" type="video/mp4" media="(max-width: 1023px)">
-          <source src="/video/hero-silent.webm" type="video/webm">
-          <source src="/video/hero-silent.mp4" type="video/mp4">
-        </video>
+        <!-- El vídeo no se descarga hasta que la página ha cargado (ver el script de abajo): hasta entonces
+             se ve la portada, que es el elemento que marca el LCP. -->
+        <img class="irm-hx__portada" src={portada.src} srcset={portada.srcSet.attribute} sizes={PORTADA_SIZES} width="1440" height="1080" alt="Robot cortacésped IRM cortando el césped de un jardín en Madrid al amanecer" fetchpriority="high" data-hero-portada />
+        <video muted loop playsinline preload="none" aria-hidden="true" data-hero-video
+          data-movil-webm="/video/hero-silent-mobile.webm" data-movil-mp4="/video/hero-silent-mobile.mp4"
+          data-webm="/video/hero-silent.webm" data-mp4="/video/hero-silent.mp4"></video>
         <button type="button" class="irm-hero-video-link irm-hero-video-link--over" data-video-open aria-haspopup="dialog" aria-controls="irm-hero-video-modal">
           <span class="irm-hero-video-link__icon" aria-hidden="true">
             <span class="irm-hero-video-link__pulse"></span>
@@ -140,9 +143,7 @@ const schema = [
     <button type="button" class="irm-video-modal__close" data-video-close aria-label="Cerrar vídeo">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
-    <video controls preload="none" playsinline poster={poster.src}>
-      <source src="/video/hero-alt.mp4" type="video/mp4">
-    </video>
+    <video controls preload="none" playsinline data-src="/video/hero-alt.mp4"></video>
   </dialog>
 
   <script is:inline>
@@ -153,6 +154,11 @@ const schema = [
       const closeBtn = modal.querySelector('[data-video-close]');
       const vid = modal.querySelector('video');
       const open = () => {
+        if (!vid.src) { // el vídeo completo (65 MB) solo se pide al abrirlo
+          const portada = document.querySelector('[data-hero-portada]');
+          if (portada) vid.poster = portada.currentSrc;
+          vid.src = vid.dataset.src;
+        }
         if (!modal.open) modal.showModal();
         vid.currentTime = 0;
         vid.muted = false;
@@ -165,6 +171,26 @@ const schema = [
       modal.addEventListener('close', () => vid.pause());
 
       const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+      // Vídeo de cabecera: se carga cuando la página ya ha terminado de cargar, para que no compita con
+      // el CSS y el póster. Con «reducir movimiento» o «ahorro de datos» se queda el póster.
+      const hero = document.querySelector('[data-hero-video]');
+      const red = navigator.connection;
+      const ahorro = red && (red.saveData || /(^|-)2g$/.test(red.effectiveType || ''));
+      const cargarHero = () => {
+        if (!hero || reduced || ahorro) return;
+        const movil = matchMedia('(max-width: 1023px)').matches;
+        const d = hero.dataset;
+        [[movil ? d.movilWebm : d.webm, 'video/webm'], [movil ? d.movilMp4 : d.mp4, 'video/mp4']].forEach(([src, type]) => {
+          const s = document.createElement('source');
+          s.src = src; s.type = type; hero.appendChild(s);
+        });
+        hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
+        hero.load();
+        hero.play().catch(() => {});
+      };
+      if (document.readyState === 'complete') setTimeout(cargarHero, 0);
+      else addEventListener('load', () => setTimeout(cargarHero, 0), { once: true });
 
       // Cursor spotlight sobre el video
       const spot = document.querySelector('[data-spotlight]');
@@ -187,7 +213,7 @@ const schema = [
       <h2>Tu robot cortacésped en Madrid, sin <span class="irm-destacado--claro">comprarlo</span></h2>
       <p style="max-width:62ch;color:var(--irm-gris)">Pagas una cuota al año y te olvidas del césped. El robot es nuestro, el jardín es tuyo: lo instalamos, lo mantenemos y, si se estropea, lo cambiamos. Lo llaman de muchas formas: cortacésped automático, robot segadora, segadora automática, cortacésped que va solo. Nosotros lo llamamos la forma más fácil de tener el césped bien en Madrid.</p>
       <figure class="irm-foto irm-foto--banner" style="margin:2.5rem 0 0;aspect-ratio:21/9">
-        <img src="/img/finca-cesped-cenital-dron.webp" alt="Vista cenital con dron de un jardín amplio con el césped cortado al mismo nivel por el robot IRM" loading="lazy">
+        <Image src={cenitalImg} alt="Vista cenital con dron de un jardín amplio con el césped cortado al mismo nivel por el robot IRM" widths={[640, 960, 1400]} sizes="min(calc(100vw - 2rem), 1200px)" quality={70} loading="lazy" />
       </figure>
       <div class="irm-grid irm-grid-4" data-stagger style="margin-top:2.5rem">
         <article class="irm-card"><span class="irm-chip irm-chip--soft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Diario</span><h3>Corta solo, todos los días</h3><p style="color:var(--irm-gris)">Sale cada día de su base, corta un poco y vuelve solo. El césped está siempre a la misma altura, sin que tengas que acordarte.</p></article>
