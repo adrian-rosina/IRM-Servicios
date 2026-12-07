@@ -35,6 +35,9 @@ const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
   </head>
   <body>
     <a class="irm-skip" href="#main">Saltar al contenido</a>
+    <!-- El banner va al principio del HTML: en el móvil es el bloque más grande de la primera pantalla,
+         y al final del documento no se pintaba hasta haber leído toda la página (retrasaba el LCP). -->
+    <CookieBanner />
     <TopBar />
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
@@ -67,7 +70,6 @@ const schemas = Array.isArray(schema) ? schema : (schema ? [schema] : []);
     <Footer />
     <StickyMobileCta />
     <FloatingWhatsapp />
-    <CookieBanner />
     <script src="/anim.js" defer></script>
     <script src="/motion.js" defer></script>
   </body>
